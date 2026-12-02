@@ -268,35 +268,35 @@ const eventFolderMap: Record<string, string> = {
 };
 
 const weddingMetaMap: GalleryMetaMap = {
-  'wedding11.avif': { caption: 'Ijab Qobul & Janji Suci', subtitle: 'Momen Sakral di Bawah Kanopi Pinus', order: 1 },
-  'wedding1.avif': { caption: 'Lorong Masuk Rustic Alami', subtitle: 'Dekorasi Kayu & Bunga Liar Lereng Wilis', order: 2 },
-  'wedding2.avif': { caption: 'Prosesi Pengantin Intimate', subtitle: 'Kehangatan Keluarga Tanpa Kebisingan Kota', order: 3 },
-  'wedding3.avif': { caption: 'Dekorasi Floral & Kanopi', subtitle: 'Sentuhan Elegan Berpadu Alami', order: 4 },
-  'wedding4.avif': { caption: 'Siluet Asri Nuansa Pinus', subtitle: 'Pencahayaan Alami Pegunungan ±650 MDPL', order: 5 },
-  'wedding5.avif': { caption: 'Resepsi Outdoor Asri', subtitle: 'Hamparan Rumput Hijau Luas Terawat', order: 6 },
-  'wedding6.avif': { caption: 'Sesi Pemotretan Pengantin', subtitle: 'Momen Romantis Abadi Bersama Pasangan', order: 7 },
-  'wedding7.avif': { caption: 'Sudut Temaram Romantis', subtitle: 'Pendar Lampu Hangat Nuansa Senja', order: 8 },
-  'wedding8.avif': { caption: 'Potret Bahagia Kedua Mempelai', subtitle: 'Senyum Hangat di Pelukan Alam Wilis', order: 9 },
-  'wedding9.avif': { caption: 'Lorong Pepohonan Magis', subtitle: 'Keanggunan Busana Berlatar Rimba', order: 10 },
-  'wedding10.avif': { caption: 'Petualangan Cinta Romantis', subtitle: 'Konsep Prewedding Unik & Berkesan', order: 11 },
-  'wedding12.avif': { caption: 'Pesta Romantis Hutan Pinus', subtitle: 'Kenangan Abadi Pernikahan Impian', order: 12 },
+  'wedding11.avif': { caption: 'Panggung Pelaminan Modern Tengah Hutan', subtitle: 'Dekorasi Tirai Putih & Bunga Berlatar Rimba Wilis', order: 1 },
+  'wedding8.avif': { caption: 'Pelaminan Outdoor & Lorong Akad', subtitle: 'Dekorasi Floral Putih & Janur di Bawah Kanopi Pinus', order: 2 },
+  'wedding4.avif': { caption: 'Mempelai Pengantin & Dekorasi Janur', subtitle: 'Nuansa Sakral Adat Jawa Berlatar Hutan Pinus', order: 3 },
+  'wedding10.avif': { caption: 'Prosesi Malam & Sorak Tamu Undangan', subtitle: 'Momen Bahagia Melewati Gerbang Bunga Malam Hari', order: 4 },
+  'wedding9.avif': { caption: 'Momen Lempar Buket di Jalur Pinus', subtitle: 'Gaun Putih Elegan Bermandikan Cahaya Senja', order: 5 },
+  'wedding1.avif': { caption: 'Kolase Prewedding Adat Jawa Putih', subtitle: 'Sesi Foto Jembatan Gantung & Hutan Pinus', order: 6 },
+  'wedding2.avif': { caption: 'Potret Keluarga Busana Adat Jawa', subtitle: 'Kehangatan Kebersamaan di Tengah Rindangnya Pinus', order: 7 },
+  'wedding3.avif': { caption: 'Momen Langkah Bersama Keluarga', subtitle: 'Berjalan Santai di Hamparan Rumput Hutan Pinus', order: 8 },
+  'wedding5.avif': { caption: 'Canda Ceria Keluarga Pengantin', subtitle: 'Sesi Foto Santai di Pelaminan Alam Terbuka', order: 9 },
+  'wedding6.avif': { caption: 'Prewedding Romantis Tepi Sungai', subtitle: 'Busana Adat Putih di Aliran Air & Bebatuan Alami', order: 10 },
+  'wedding7.avif': { caption: 'Sesi Foto Intimate di Antara Pinus', subtitle: 'Keheningan Hutan Pegunungan yang Hangat & Syahdu', order: 11 },
+  'wedding12.avif': { caption: 'Rangkaian Momen Pesta Pernikahan', subtitle: 'Dari Prosesi Siang Hingga Perayaan Malam di Pinus', order: 12 },
 };
 
 const eventMetaMap: Record<string, GalleryMetaMap> = {
   wedding: weddingMetaMap,
   prewed: weddingMetaMap,
   hall: {
-    'hall2.avif': { caption: 'Fasad Glasshouse Hall Modern', subtitle: 'Arsitektur Kaca 360° Menghadap Hutan Pinus', order: 1 },
-    'hall1.avif': { caption: 'Interior Sejuk Full AC', subtitle: 'Tata Ruang Fleksibel Seminar & Rapat Kerja', order: 2 },
-    'hall3.avif': { caption: 'Suasana Hangat Rapat Dinas', subtitle: 'Kapasitas 60–120 Tamu Nyaman & Privat', order: 3 },
-    'hall4.avif': { caption: 'Panorama 360° Sudut Kaca', subtitle: 'Ketenangan Alami Pendorong Ide Strategis', order: 4 },
+    'hall2.avif': { caption: 'Fasad Luar Gedung Aula', subtitle: 'Bangunan Modern Berdinding Kaca di Tengah Pinus', order: 1 },
+    'hall1.avif': { caption: 'Interior Aula Full AC', subtitle: 'Dilengkapi Layar Proyektor, Sound & Kursi Rapat', order: 2 },
+    'hall3.avif': { caption: 'Tampak Depan & Akses Masuk', subtitle: 'Terletak Strategis Dekat Area Parkir & Resepsionis', order: 3 },
+    'hall4.avif': { caption: 'Halaman & Area Akses Aula', subtitle: 'Mudah Diakses Rombongan Seminar & Rapat Kerja', order: 4 },
   },
   gathering: {
-    'gathering2.avif': { caption: 'Keseruan Dinamika Outbound', subtitle: 'Membangun Kekompakan & Sinergi Tim', order: 1 },
-    'gathering1.avif': { caption: 'Ice Breaking & Fun Games', subtitle: 'Tawa Ceria & Mencairkan Batas Tim', order: 2 },
-    'gathering3.avif': { caption: 'Arena Lapangan Pinus Luas', subtitle: 'Hamparan Rumput Hijau Terawat Kapasitas Besar', order: 3 },
-    'gathering4.avif': { caption: 'Yel-Yel & Semangat Kebersamaan', subtitle: 'Energi Positif Dipandu Trainer Profesional', order: 4 },
-    'gathering5.avif': { caption: 'Foto Bersama Rombongan', subtitle: 'Kenangan Berkesan Komunitas & Korporat', order: 5 },
+    'gathering2.avif': { caption: 'Kehangatan Api Unggun Malam', subtitle: 'Kumpul Akrab & Gitar Akustik di Tengah Pinus', order: 1 },
+    'gathering1.avif': { caption: 'Pesta BBQ & Live Music Malam', subtitle: 'Santap Grill Bersama Diiringi Panggung Akustik', order: 2 },
+    'gathering3.avif': { caption: 'Makan Bersama & Grill Komunitas', subtitle: 'Lesehan Hangat & Pesta Barbeque di Dek Tenda', order: 3 },
+    'gathering4.avif': { caption: 'Kobaran Api Unggun & Ramah Tamah', subtitle: 'Suasana Malam Akrab Rombongan di Alam Terbuka', order: 4 },
+    'gathering5.avif': { caption: 'Sajian Kambing Guling & Hiburan Live', subtitle: 'Hidangan Spesial Gathering Diiringi Musik Akustik', order: 5 },
   },
 };
 

@@ -21,8 +21,15 @@ export interface OutletSwitcherCard {
   ctaLabel: string;
 }
 
+export interface OutletOpeningHoursSpec {
+  dayOfWeek: string[];
+  opens: string;
+  closes: string;
+}
+
 export interface OutletConfig {
   id: 'river-breeze' | 'jolotundo-cafe';
+  waPhone: string;
   seo: {
     title: string;
     description: string;
@@ -36,6 +43,7 @@ export interface OutletConfig {
     priceRange: string;
     opens: string;
     closes: string;
+    openingHours?: OutletOpeningHoursSpec[];
   };
   waDefaultMessage: string;
   hero: {
@@ -105,10 +113,11 @@ export interface OutletConfig {
 export const OUTLETS: Record<'river-breeze' | 'jolotundo-cafe', OutletConfig> = {
   'river-breeze': {
     id: 'river-breeze',
+    waPhone: '6282249829998',
     seo: {
       title: 'River Breeze Resto — Kuliner Tepi Sungai Jolotundo',
       description:
-        'Kuliner tepi sungai alami di River Breeze Cafe & Resto Jolotundo Bajulan, Nganjuk. Tersedia menu Nusantara, gurami, steak & kopi.',
+        'Kuliner tepi sungai alami di River Breeze Cafe & Resto Jolotundo Bajulan, Nganjuk. Nikmati Ayam Ledeh, Nasi Jagung, hingga kopi Mont Blanc.',
       keywords:
         'jolotundo, river breeze jolotundo, river breeze resto nganjuk, kuliner tepi sungai bajulan, resto jolotundo',
       breadcrumbName: 'River Breeze Cafe & Resto',
@@ -116,11 +125,15 @@ export const OUTLETS: Record<'river-breeze' | 'jolotundo-cafe', OutletConfig> = 
       schemaType: 'Restaurant',
       schemaName: 'River Breeze Cafe & Resto',
       schemaDescription:
-        'Kuliner tepi sungai alami di Jolotundo Glamping & Edupark, Bajulan, Nganjuk. Menyajikan hidangan Nusantara, gurami, steak, dan kopi.',
+        'Kuliner tepi sungai alami di Jolotundo Glamping & Edupark, Bajulan, Nganjuk. Menyajikan Ayam Ledeh, Nasi Jagung, dan kopi Mont Blanc.',
       servesCuisine: ['Indonesian', 'Seafood', 'Steakhouse', 'Coffee'],
       priceRange: 'Rp 20.000 - Rp 150.000',
       opens: '09:00',
       closes: '22:00',
+      openingHours: [
+        { dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'], opens: '09:00', closes: '20:00' },
+        { dayOfWeek: ['Friday', 'Saturday'], opens: '09:00', closes: '22:00' },
+      ],
     },
     waDefaultMessage:
       'Halo Admin Jolotundo, saya ingin reservasi meja / paket dining di River Breeze Cafe & Resto.',
@@ -137,7 +150,7 @@ export const OUTLETS: Record<'river-breeze' | 'jolotundo-cafe', OutletConfig> = 
       secondaryCtaLabel: 'Buka Menu',
       locationBadge: 'SEMPADAN SUNGAI BAJULAN',
       capacityText: '150 KURSI TAMU',
-      hoursText: '08.00 — 22.00 WIB',
+      hoursText: 'MIN–KAM 09–20 · JUM–SAB 09–22',
       entryText: 'FREE HTM',
     },
     place: {
@@ -158,8 +171,8 @@ export const OUTLETS: Record<'river-breeze' | 'jolotundo-cafe', OutletConfig> = 
         },
         {
           label: 'JAM BUKA',
-          title: '08.00 — 22.00 WIB',
-          desc: 'Buka setiap hari untuk umum & tamu menginap, tanpa tiket masuk (Free HTM).',
+          title: 'Min–Kam 09.00–20.00 | Jum–Sab 09.00–22.00',
+          desc: 'Minggu – Kamis: 09.00 – 20.00 WIB · Jumat – Sabtu: 09.00 – 22.00 WIB. Terbuka untuk umum & tamu menginap (Free HTM).',
         },
         {
           label: 'SUASANA',
@@ -168,18 +181,18 @@ export const OUTLETS: Record<'river-breeze' | 'jolotundo-cafe', OutletConfig> = 
         },
         {
           label: 'MENU',
-          title: 'Kuliner Nusantara & Kopi Wilis',
-          desc: 'Rawon Iga rempah, Gurame Bakar Madu hutan, dan racikan kopi robusta Bajulan.',
+          title: 'Kuliner Nusantara & Kopi',
+          desc: 'Sajian andalan Ayam Ledeh, Nasi Jagung, dan racikan kopi Mont Blanc.',
         },
         {
           label: 'ATURAN',
-          title: 'Makanan Luar Mulai 19.00 WIB',
-          desc: 'Bebas membawa makanan dari luar atau alat BBQ sendiri setelah pukul 7 malam.',
+          title: 'Makanan Luar Mulai Jam 19.00 WIB',
+          desc: 'Bebas membawa makanan dari luar setelah pukul 7 malam.',
         },
         {
           label: 'RESERVASI',
           title: 'Direct WhatsApp Concierge',
-          desc: 'Pemesanan meja rombongan, live cooking BBQ, atau katering prasmanan.',
+          desc: 'Pemesanan meja rombongan, live cooking BBQ, atau katering prasmanan via 0822 4982 9998.',
         },
       ],
     },
@@ -234,7 +247,7 @@ export const OUTLETS: Record<'river-breeze' | 'jolotundo-cafe', OutletConfig> = 
       subtitle: 'Riverside Deck · Bajulan Loceret',
       specs: [
         { value: '150 Kursi', label: 'KAPASITAS' },
-        { value: '08.00–22.00', label: 'OPERASIONAL' },
+        { value: '09.00–20/22', label: 'OPERASIONAL' },
         { value: 'Tepi Air', label: 'SUASANA' },
       ],
       ctaLabel: 'Reservasi Meja',
@@ -256,11 +269,11 @@ export const OUTLETS: Record<'river-breeze' | 'jolotundo-cafe', OutletConfig> = 
     },
     guidanceBanner: {
       kicker: '[ KEBIJAKAN RESMI // ATURAN MAKANAN DARI LUAR ]',
-      headline: 'Ketentuan Membawa Makanan & Alat BBQ Pribadi',
+      headline: 'Ketentuan Membawa Makanan dari Luar',
       htmlBody:
-        'Demi kenyamanan dan standar operasional area resto, pengunjung diperbolehkan membawa makanan dari luar serta membawa peralatan BBQ pribadi mulai pukul <strong>19.00 WIB (jam 7 malam)</strong>. Sebelum pukul 19.00 WIB, seluruh pesanan hidangan utama dan minuman dapat dipesan langsung melalui kasir River Breeze Cafe & Resto.',
-      ctaLabel: 'Order Paket BBQ Siap Masak ↗',
-      noteText: 'Tersedia Sewa Alat Panggangan & Arang',
+        'Demi kenyamanan dan standar operasional area resto, pengunjung bebas membawa makanan dari luar setelah pukul <strong>19.00 WIB (jam 7 malam)</strong>. Sebelum pukul 19.00 WIB, seluruh pesanan hidangan utama dan minuman dapat dipesan langsung melalui kasir River Breeze Cafe & Resto.',
+      ctaLabel: 'Reservasi Meja via WhatsApp ↗',
+      noteText: 'Hotline Meja & Cafe: 0822 4982 9998',
     },
     switcherCards: [
       {
@@ -281,6 +294,7 @@ export const OUTLETS: Record<'river-breeze' | 'jolotundo-cafe', OutletConfig> = 
   },
   'jolotundo-cafe': {
     id: 'jolotundo-cafe',
+    waPhone: '6282249829998',
     seo: {
       title: 'Jolotundo Cafe — Open-Air Coffee Bar Hutan Pinus',
       description:
@@ -312,7 +326,7 @@ export const OUTLETS: Record<'river-breeze' | 'jolotundo-cafe', OutletConfig> = 
       primaryCtaLabel: 'Reservasi / Order',
       secondaryCtaLabel: 'Buka Menu',
       locationBadge: 'KANOPI PINUS BAJULAN',
-      capacityText: '200 KURSI TAMU',
+      capacityText: '150 KURSI TAMU',
       hoursText: '07.00 — 22.00 WIB',
       entryText: 'FREE HTM',
     },
@@ -329,7 +343,7 @@ export const OUTLETS: Record<'river-breeze' | 'jolotundo-cafe', OutletConfig> = 
         },
         {
           label: 'KAPASITAS',
-          title: '200 Kursi Tamu',
+          title: '150 Kursi Tamu',
           desc: 'Kombinasi meja bar tinggi menghadap lembah pinus, meja piknik kayu keluarga, dan area duduk kanopi yang nyaman untuk rombongan.',
         },
         {
@@ -404,7 +418,7 @@ export const OUTLETS: Record<'river-breeze' | 'jolotundo-cafe', OutletConfig> = 
       title: 'Jolotundo Cafe',
       subtitle: 'Open-Air Coffee Bar · Bajulan Loceret',
       specs: [
-        { value: '200 Kursi', label: 'KAPASITAS' },
+        { value: '150 Kursi', label: 'KAPASITAS' },
         { value: '07.00–22.00', label: 'OPERASIONAL' },
         { value: 'Hutan Pinus', label: 'SUASANA' },
       ],

@@ -165,8 +165,10 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
               {venue.contactPhone}
             </div>
             <p class="text-xs text-[#141110]/65 font-sans leading-relaxed">
-              {venue.contactType === "personal" 
-                ? "Layanan reservasi wedding intimate, prewedding, arisan keluarga & kunjungan privat." 
+              {venue.id === "wedding"
+                ? "Layanan resmi reservasi venue wedding intimate, prewedding, dan event spesial."
+                : venue.contactType === "personal"
+                ? "Layanan reservasi wedding intimate, prewedding, arisan keluarga & kunjungan privat."
                 : "Layanan resmi instansi kedinasan, BUMN, komunitas, rapat kerja & rombongan besar."}
             </p>
             <a 

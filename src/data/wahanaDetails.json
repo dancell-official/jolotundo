@@ -46,12 +46,12 @@
           "value": "Rp 150.000 / ride",
           "originalPrice": "Rp 250.000",
           "badge": "PROMO SPESIAL",
-          "desc": "Minimal 5 unit ATV. Rute petualangan belantara purba terpanjang, sudah termasuk Guide profesional, helm safety, dan free dokumentasi foto."
+          "desc": "Minimal 5 unit ATV. Rute petualangan belantara purba terpanjang dengan 3 jadwal sesi harian (10.00, 13.00 & 15.00 WIB), sudah termasuk Guide profesional, helm safety, dan free dokumentasi foto."
         },
         {
-          "label": "JADWAL SESI",
+          "label": "JADWAL SESI LONG TRACK",
           "value": "Pagi 10.00 · Siang 13.00 · Sore 15.00 WIB",
-          "desc": "Tiga jadwal keberangkatan resmi setiap hari untuk menjaga keselamatan dan kelancaran konvoi di jalur."
+          "desc": "Tiga jadwal keberangkatan resmi setiap hari khusus untuk paket Long Track guna menjaga keselamatan dan kelancaran konvoi di jalur."
         },
         {
           "label": "SAFETY GEAR",
@@ -220,8 +220,8 @@
     "tier": "Wellness & Deep Healing",
     "setting": "Pine Canopy & River",
     "elevation": "±650 MDPL",
-    "tagline": "Sensasi pemulihan raga menyeluruh dengan sentuhan aromaterapi rempah alami dan alunan gemericik air sungai pegunungan.",
-    "headline": "Lepaskan Penat di Tengah Alam Lereng Wilis",
+    "tagline": "Relaksasi Alami di Tengah Teduhnya Hutan Pinus",
+    "headline": "Relaksasi Alami di Tengah Teduhnya Hutan Pinus",
     "image": "/images/activities/forest-spa.jpg",
     "heroImage": "/images/activities/forest-spa.jpg",
     "category": "wellness",
@@ -241,8 +241,8 @@
     ],
     "packageSection": {
       "kicker": "THE PACKAGES",
-      "headline": "Pemulihan raga di keheningan hutan pinus.",
-      "narrative": "Perpaduan minyak aromaterapi rempah alami dan alunan gemericik air sungai pegunungan untuk relaksasi mendalam.",
+      "headline": "Relaksasi Alami di Tengah Teduhnya Hutan Pinus.",
+      "narrative": "Lepaskan penat setelah beraktivitas dengan sesi relaksasi bernuansa alam di kawasan Jolotundo. Dipadukan dengan udara sejuk pegunungan, dan suasana tenang di area pinus, pengalaman ini dirancang untuk membantu tubuh kembali rileks.",
       "rows": [
         {
           "label": "REFLEKSI 30M",
@@ -274,10 +274,9 @@
       ]
     },
     "inclusions": [
-      { "title": "Terapis Berpengalaman & Bersertifikat", "desc": "Tenaga terapis handal yang menguasai titik akupresur dan pijat relaksasi." },
-      { "title": "Minyak Aromaterapi Herbal Wilis", "desc": "Minyak pijat beraroma pinus dan serai alami yang menenangkan saraf." },
-      { "title": "Handuk Bersih & Higienis", "desc": "Penyediaan handuk bersih dan linen steril standar perhotelan." },
-      { "title": "Lulur Scrub Rempah Alami", "desc": "Formula scrub tradisional untuk kelembutan dan kecerahan kulit." }
+      { "title": "Sesi relaksasi sesuai durasi pilihan", "desc": "Pilihan durasi perawatan mulai dari 30, 60, hingga 90 menit sesuai kebutuhan relaksasi Anda." },
+      { "title": "Aromaterapi / minyak herbal", "desc": "Minyak aromaterapi dan ramuan herbal alami yang membantu menenangkan tubuh dan pikiran." },
+      { "title": "Handuk bersih & perlengkapan alas nyaman", "desc": "Penyediaan handuk bersih higienis serta perlengkapan alas treatment yang nyaman." }
     ],
     "rules": [
       "Layanan Body Massage dan Lulur khusus tersedia untuk tamu menginap di Deluxe Camp.",

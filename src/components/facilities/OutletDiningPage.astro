@@ -15,7 +15,7 @@ interface Props {
 
 const { outlet } = Astro.props;
 
-const waPhone = siteData.brand.whatsapp || '6282249828998';
+const waPhone = outlet.waPhone || siteData.brand.whatsappOutbound || '6282249829998';
 const waUrl = `https://wa.me/${waPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(outlet.waDefaultMessage)}`;
 
 const placeHeadlineWords = outlet.place.headlineText.split(' ');
@@ -32,12 +32,13 @@ const venueSchema = buildDiningVenueSchema(siteBase, {
   name: outlet.seo.schemaName,
   description: outlet.seo.schemaDescription,
   path: outlet.seo.path,
-  telephone: `+${siteData.brand.whatsapp}`,
+  telephone: `+${waPhone.replace(/[^0-9]/g, '')}`,
   servesCuisine: outlet.seo.servesCuisine,
   priceRange: outlet.seo.priceRange,
   hasMenuPath: outlet.menu.pdfHref,
   opens: outlet.seo.opens,
   closes: outlet.seo.closes,
+  openingHours: outlet.seo.openingHours,
 });
 ---
 

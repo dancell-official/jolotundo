@@ -23,7 +23,7 @@ const { activity, prevActivity, nextActivity } = Astro.props;
 // WhatsApp Booking Concierge
 const waPhone = activity.contactType === "corporate" 
   ? "6282249829998" 
-  : (siteData.brand.whatsapp || "6282249828998");
+  : (siteData.brand.whatsapp || "6282229500998");
 
 const waUrl = `https://wa.me/${waPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Halo Admin Jolotundo Edupark, saya ingin reservasi slot dan info ketersediaan untuk wahana *${activity.name}*.`)}`;
 

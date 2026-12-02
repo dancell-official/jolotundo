@@ -33,11 +33,11 @@
       "id": "glass-hall-mice",
       "sectorNo": "NO. 02",
       "slug": "aula-hall",
-      "title": "Glasshouse Hall & MICE",
+      "title": "Aula",
       "category": "Gedung Pertemuan & Rapat",
-      "tagline": "Gedung serbaguna berdinding kaca elegan ber-AC dengan pemandangan 360° panorama hutan pinus.",
+      "tagline": "Gedung pertemuan serbaguna full AC dengan dinding kaca panoramik berlatar hutan pinus.",
       "boxKicker": "SPACE FOR IDEAS",
-      "boxHeading": "Sewa Aula Kaca Jolotundo",
+      "boxHeading": "Sewa Aula Jolotundo",
       "boxDescription": "Ruang serbaguna tertutup full AC dengan proyektor resolusi tinggi dan tata ruang fleksibel untuk seminar, rapat kerja dinas, hingga ramah tamah.",
       "price": "Rp 300.000",
       "pricePeriod": "Per Jam (Min. 3 Jam)",
@@ -55,7 +55,7 @@
       "id": "gathering-outbound",
       "sectorNo": "NO. 03",
       "slug": "gathering-outbound",
-      "title": "Gathering & Outbound Meadow",
+      "title": "Gathering & Outbound",
       "category": "Rekreasi Komunitas & Korporat",
       "tagline": "Hamparan rumput hijau alami berlatar kabut Wilis untuk membangun sinergi dan kekompakan tim.",
       "boxKicker": "SYNERGY & TEAM BUILDING",
@@ -64,7 +64,7 @@
       "price": "Rp 100.000",
       "pricePeriod": "Sewa Lapangan / Jam (Min. 3 Jam)",
       "highlights": [
-        "Sewa Lapangan Rumput Pinus Asri",
+        "Sewa Lapangan",
         "2 Trainer Outbound Profesional + Game Properties (Rp 450k)",
         "Sound System Lapangan Pendukung (Rp 300k)",
         "Jasa Dokumentasi (300k) & Live Music (800k) Tersedia"
@@ -78,12 +78,12 @@
     "personal": {
       "label": "Reservasi Personal & Family",
       "phone": "0822 2950 0998",
-      "scope": "Wedding Outdoor, Prewedding, Arisan Keluarga, Privat"
+      "scope": "Penginapan Glamping, Camping & Wisata Keluarga"
     },
     "corporate": {
-      "label": "Reservasi Corporate & Government",
+      "label": "Reservasi Instansi, Korporat & Event",
       "phone": "0822 4982 9998",
-      "scope": "Instansi Kedinasan, BUMN, Komunitas, Rapat Kerja, Rombongan Besar"
+      "scope": "Instansi, Korporat, Komunitas, Sekolah, Wedding & Event"
     }
   }
 }

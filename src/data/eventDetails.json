@@ -10,37 +10,37 @@
     "heroImage": "/images/event/wedding/wedding11.avif",
     "priceStarting": "Rp 5.000.000",
     "priceUnit": "Paket Lengkap Venue",
-    "contactType": "personal",
-    "contactPhone": "0822 2950 0998",
-    "contactWa": "6282229500998",
+    "contactType": "event",
+    "contactPhone": "0822 4982 9998",
+    "contactWa": "6282249829998",
     "kicker": "THE SACRED MATRIMONY",
     "headline": "Janji suci berpadu keheningan alam lereng Wilis.",
     "narrative": "Rayakan awal perjalanan baru dalam keintiman sejati. Suasana asri hutan pinus Jolotundo menghadirkan ketenangan sakral tanpa kebisingan kota, lengkap dengan akomodasi menginap eksklusif untuk mempelai dan keluarga.",
     "gallery": [
       {
         "src": "/images/event/wedding/wedding11.avif",
-        "caption": "Ijab Qobul & Janji Suci",
-        "subtitle": "Momen Sakral di Bawah Kanopi Pinus"
+        "caption": "Panggung Pelaminan Modern Tengah Hutan",
+        "subtitle": "Dekorasi Tirai Putih & Bunga Berlatar Rimba Wilis"
       },
       {
-        "src": "/images/event/wedding/wedding1.avif",
-        "caption": "Lorong Masuk Rustic Alami",
-        "subtitle": "Dekorasi Kayu & Bunga Liar Lereng Wilis"
+        "src": "/images/event/wedding/wedding8.avif",
+        "caption": "Pelaminan Outdoor & Lorong Akad",
+        "subtitle": "Dekorasi Floral Putih & Janur di Bawah Kanopi Pinus"
       },
       {
-        "src": "/images/event/wedding/wedding2.avif",
-        "caption": "Prosesi Pengantin Intimate",
-        "subtitle": "Kehangatan Keluarga Tanpa Kebisingan Kota"
+        "src": "/images/event/wedding/wedding4.avif",
+        "caption": "Mempelai Pengantin & Dekorasi Janur",
+        "subtitle": "Nuansa Sakral Adat Jawa Berlatar Hutan Pinus"
       },
       {
-        "src": "/images/event/wedding/wedding3.avif",
-        "caption": "Dekorasi Floral & Kanopi",
-        "subtitle": "Sentuhan Elegan Berpadu Alami"
+        "src": "/images/event/wedding/wedding10.avif",
+        "caption": "Prosesi Malam & Sorak Tamu Undangan",
+        "subtitle": "Momen Bahagia Melewati Gerbang Bunga Malam Hari"
       },
       {
-        "src": "/images/event/wedding/wedding5.avif",
-        "caption": "Resepsi Outdoor Asri",
-        "subtitle": "Hamparan Rumput Hijau Luas Terawat"
+        "src": "/images/event/wedding/wedding9.avif",
+        "caption": "Momen Lempar Buket di Jalur Pinus",
+        "subtitle": "Gaun Putih Elegan Bermandikan Cahaya Senja"
       }
     ],
     "specs": [
@@ -67,8 +67,8 @@
       },
       {
         "label": "HOTLINE RESERVASI",
-        "value": "0822 2950 0998",
-        "desc": "Jalur resmi reservasi personal, konsultasi tanggal & survei lokasi."
+        "value": "0822 4982 9998",
+        "desc": "Jalur resmi reservasi event & wedding, konsultasi tanggal & survei lokasi."
       }
     ],
     "stackSection": {
@@ -123,9 +123,9 @@
   {
     "id": "aula-hall",
     "index": "02",
-    "name": "Sewa Aula / Glasshouse Hall",
+    "name": "Aula",
     "category": "Gedung Pertemuan & Rapat",
-    "setting": "Glass Pavilion & Pines",
+    "setting": "Aula & Hutan Pinus",
     "elevation": "±650 MDPL",
     "tagline": "Gedung serbaguna berdinding kaca elegan ber-AC dengan pemandangan 360° hutan pinus untuk rapat kerja, seminar, dan gathering.",
     "heroImage": "/images/event/hall/hall2.avif",
@@ -140,23 +140,23 @@
     "gallery": [
       {
         "src": "/images/event/hall/hall2.avif",
-        "caption": "Fasad Glasshouse Hall Modern",
-        "subtitle": "Arsitektur Kaca 360° Menghadap Hutan Pinus"
+        "caption": "Fasad Luar Gedung Aula",
+        "subtitle": "Bangunan Modern Berdinding Kaca di Tengah Pinus"
       },
       {
         "src": "/images/event/hall/hall1.avif",
-        "caption": "Interior Sejuk Full AC",
-        "subtitle": "Tata Ruang Fleksibel Seminar & Rapat Kerja"
+        "caption": "Interior Aula Full AC",
+        "subtitle": "Dilengkapi Layar Proyektor, Sound & Kursi Rapat"
       },
       {
         "src": "/images/event/hall/hall3.avif",
-        "caption": "Suasana Hangat Rapat Dinas",
-        "subtitle": "Kapasitas 60–120 Tamu Nyaman & Privat"
+        "caption": "Tampak Depan & Akses Masuk",
+        "subtitle": "Terletak Strategis Dekat Area Parkir & Resepsionis"
       },
       {
         "src": "/images/event/hall/hall4.avif",
-        "caption": "Panorama 360° Sudut Kaca",
-        "subtitle": "Ketenangan Alami Pendorong Ide Strategis"
+        "caption": "Halaman & Area Akses Aula",
+        "subtitle": "Mudah Diakses Rombongan Seminar & Rapat Kerja"
       }
     ],
     "specs": [
@@ -224,9 +224,9 @@
   {
     "id": "gathering-outbound",
     "index": "03",
-    "name": "Gathering & Outbound Meadow",
-    "category": "Rekreasi Komunitas & Outbound",
-    "setting": "Pinus Meadow Lawn",
+    "name": "Gathering & Outbound",
+    "category": "Gathering & Outbound",
+    "setting": "Area Lapangan & Hutan Pinus",
     "elevation": "±650 MDPL",
     "tagline": "Sarana kegiatan kebersamaan dan dinamika kelompok di lapangan rumput asri dengan dukungan trainer profesional dan live music.",
     "heroImage": "/images/event/gathering/gathering2.avif",
@@ -241,35 +241,35 @@
     "gallery": [
       {
         "src": "/images/event/gathering/gathering2.avif",
-        "caption": "Keseruan Dinamika Outbound",
-        "subtitle": "Membangun Kekompakan & Sinergi Tim"
+        "caption": "Kehangatan Api Unggun Malam",
+        "subtitle": "Kumpul Akrab & Gitar Akustik di Tengah Pinus"
       },
       {
         "src": "/images/event/gathering/gathering1.avif",
-        "caption": "Ice Breaking & Fun Games",
-        "subtitle": "Tawa Ceria & Mencairkan Batas Tim"
+        "caption": "Pesta BBQ & Live Music Malam",
+        "subtitle": "Santap Grill Bersama Diiringi Panggung Akustik"
       },
       {
         "src": "/images/event/gathering/gathering3.avif",
-        "caption": "Arena Lapangan Pinus Luas",
-        "subtitle": "Hamparan Rumput Hijau Terawat Kapasitas Besar"
+        "caption": "Makan Bersama & Grill Komunitas",
+        "subtitle": "Lesehan Hangat & Pesta Barbeque di Dek Tenda"
       },
       {
         "src": "/images/event/gathering/gathering4.avif",
-        "caption": "Yel-Yel & Semangat Kebersamaan",
-        "subtitle": "Energi Positif Dipandu Trainer Profesional"
+        "caption": "Kobaran Api Unggun & Ramah Tamah",
+        "subtitle": "Suasana Malam Akrab Rombongan di Alam Terbuka"
       },
       {
         "src": "/images/event/gathering/gathering5.avif",
-        "caption": "Foto Bersama Rombongan",
-        "subtitle": "Kenangan Berkesan Komunitas & Korporat"
+        "caption": "Sajian Kambing Guling & Hiburan Live",
+        "subtitle": "Hidangan Spesial Gathering Diiringi Musik Akustik"
       }
     ],
     "specs": [
       {
         "label": "SEWA LAPANGAN",
         "value": "Rp 100.000 / Jam",
-        "desc": "Minimal sewa 3 jam per sesi kegiatan di lapangan rumput pinus."
+        "desc": "Minimal sewa 3 jam per sesi kegiatan di area lapangan."
       },
       {
         "label": "TRAINER OUTBOUND",
@@ -300,17 +300,17 @@
       "items": [
         {
           "index": "01",
-          "title": "Sewa Lapangan Rumput Pinus",
+          "title": "Sewa Lapangan",
           "tag": "TARIF: RP 100.000 / JAM",
-          "desc": "Sewa area lapangan rumput asri di alam terbuka lereng Wilis. Leluasa untuk pergerakan kelompok hingga ratusan peserta di bawah naungan pohon pinus.",
-          "pills": ["Min. 3 Jam Sewa", "Green Meadow Lawn", "Udara Sejuk 650 MDPL"]
+          "desc": "Sewa area lapangan asri di alam terbuka lereng Wilis. Leluasa untuk pergerakan kelompok hingga ratusan peserta di bawah naungan pohon pinus.",
+          "pills": ["Min. 3 Jam Sewa", "Lapangan Terbuka", "Udara Sejuk 650 MDPL"]
         },
         {
           "index": "02",
-          "title": "Sewa Aula / Glasshouse Hall",
+          "title": "Sewa Aula",
           "tag": "TARIF: RP 300.000 / JAM",
           "desc": "Gedung serbaguna berdinding kaca elegan ber-AC penuh dengan screen display dan proyektor resolusi tinggi untuk sesi pertemuan indoor.",
-          "pills": ["Min. 3 Jam Sewa", "Full AC Ruangan", "Panoramic Glass View"]
+          "pills": ["Min. 3 Jam Sewa", "Full AC Ruangan", "Pemandangan Hutan Pinus"]
         },
         {
           "index": "03",
@@ -343,7 +343,7 @@
       ]
     },
     "guidelines": [
-      "Penyewaan sarana lapangan dapat dikombinasikan dengan sewa aula kaca bila membutuhkan sesi indoor dan outdoor.",
+      "Penyewaan sarana lapangan dapat dikombinasikan dengan sewa Aula bila membutuhkan sesi indoor dan outdoor.",
       "Untuk rombongan di atas 100 peserta, disarankan konfirmasi H-7 untuk penataan blok area kegiatan."
     ]
   }

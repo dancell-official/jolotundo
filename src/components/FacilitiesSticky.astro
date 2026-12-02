@@ -157,7 +157,11 @@ import siteData from '../data/siteData.json';
               <!-- Refined Subtle Action -->
               <div class="pt-5">
                 <a
-                  href={`https://wa.me/${siteData.brand.whatsapp}?text=${encodeURIComponent(`Halo Admin Jolotundo, saya ingin tahu informasi & ketersediaan fasilitas *${fac.title}*.`)}`}
+                  href={`https://wa.me/${
+                    fac.id === 'river-breeze-cafe' || fac.id === 'meeting-hall-pendopo'
+                      ? siteData.brand.whatsappOutbound
+                      : siteData.brand.whatsapp
+                  }?text=${encodeURIComponent(`Halo Admin Jolotundo, saya ingin tahu informasi & ketersediaan fasilitas *${fac.title}*.`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   class="group inline-flex items-center gap-2 text-xs font-mono-tag font-bold uppercase tracking-widest text-[#141110] hover:text-[#141110]/70 transition-colors"

@@ -27,6 +27,11 @@ export interface DiningVenueSchemaInput {
   hasMenuPath: string;
   opens: string;
   closes: string;
+  openingHours?: Array<{
+    dayOfWeek: string[];
+    opens: string;
+    closes: string;
+  }>;
 }
 
 const DEFAULT_SITE = 'https://jolotundoglamping.com';
@@ -195,14 +200,21 @@ export function buildDiningVenueSchema(
     hasMenu: `${siteBase}${venue.hasMenuPath}`,
     address: { ...SHARED_POSTAL_ADDRESS },
     geo: { ...SHARED_GEO },
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        opens: venue.opens,
-        closes: venue.closes,
-      },
-    ],
+    openingHoursSpecification: (venue.openingHours && venue.openingHours.length > 0
+      ? venue.openingHours
+      : [
+          {
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            opens: venue.opens,
+            closes: venue.closes,
+          },
+        ]
+    ).map((spec) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: spec.dayOfWeek,
+      opens: spec.opens,
+      closes: spec.closes,
+    })),
   };
 }
 
