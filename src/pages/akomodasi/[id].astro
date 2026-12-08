@@ -78,7 +78,7 @@ const accommodationSchema = buildAccommodationSchema(siteBase, camp, seoDesc);
     <!-- ========================================================================= -->
     <section 
       id="camp-hero" 
-      class="relative w-full h-screen min-h-[640px] max-h-[1100px] overflow-hidden bg-[#141110] text-[#f4efe6] flex flex-col justify-between select-none"
+      class="relative w-full h-[100svh] min-h-[580px] sm:min-h-[660px] lg:min-h-[720px] overflow-hidden bg-[#141110] text-[#f4efe6] flex flex-col justify-between px-6 sm:px-10 lg:px-14 xl:px-20 pb-8 pt-24 select-none"
     >
       
       <!-- Hardware-Accelerated Parallax Image Layer (Taller than viewport for smooth Translate-Y) -->
@@ -101,10 +101,10 @@ const accommodationSchema = buildAccommodationSchema(siteBase, camp, seoDesc);
       <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent pointer-events-none z-0"></div>
 
       <!-- Top Spacer for Navbar -->
-      <div class="relative z-10 w-full pt-28 sm:pt-36"></div>
+      <div class="relative z-10 w-full"></div>
 
       <!-- CENTER DISPLAY TYPOGRAPHY (1:1 GoUncharted DENMARK / FAROE ISLANDS Style) -->
-      <div class="relative z-10 flex flex-col items-center justify-center text-center px-6 max-w-6xl mx-auto my-auto w-full">
+      <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-6xl mx-auto my-auto w-full py-4">
         
         <!-- Small Centered Eyebrow Kicker (DENMARK style) -->
         <span class="text-xs sm:text-sm md:text-base font-mono-tag tracking-[0.3em] sm:tracking-[0.4em] text-[#d8c39e] uppercase mb-4 sm:mb-6 drop-shadow-md">
@@ -112,7 +112,7 @@ const accommodationSchema = buildAccommodationSchema(siteBase, camp, seoDesc);
         </span>
 
         <!-- Giant Bold Display Headline (FAROE ISLANDS style) -->
-        <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[96px] font-extrabold uppercase tracking-tight text-white leading-none font-sans drop-shadow-2xl">
+        <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.25rem] font-extrabold uppercase tracking-tight text-white leading-none font-sans drop-shadow-2xl">
           {camp.name}
         </h1>
 
@@ -122,60 +122,50 @@ const accommodationSchema = buildAccommodationSchema(siteBase, camp, seoDesc);
         </p>
       </div>
 
-      <!-- BOTTOM METADATA & CTA ROW (1:1 GoUncharted Hairline Divider + Specs + Action Button) -->
-      <div class="relative z-10 w-full">
+      <!-- BOTTOM METADATA & CTA ROW (Matching Homepage Hero Ticker & Spacing) -->
+      <div class="relative z-10 w-full max-w-[1680px] mx-auto pt-5 border-t border-white/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
         
-        <!-- Thin Hairline Divider Line (Exact GoUncharted divider) -->
-        <div class="w-full max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-20">
-          <div class="w-full border-t border-white/20"></div>
+        <!-- Left Specs Group (SEASON, KAPASITAS, INDEX, ELEVASI) -->
+        <div class="flex flex-wrap items-center gap-5 sm:gap-8 text-xs sm:text-sm font-mono-tag">
+          
+          <div class="flex items-center gap-2.5">
+            <span class="text-white/50 uppercase tracking-widest text-[10px] sm:text-xs">SEASON</span>
+            <span class="text-white font-bold tracking-wider">ALL YEAR</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <span class="text-white/50 uppercase tracking-widest text-[10px] sm:text-xs">KAPASITAS</span>
+            <span class="text-white font-bold tracking-wider">{camp.capacity}</span>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <span class="text-white/50 uppercase tracking-widest text-[10px] sm:text-xs">INDEX</span>
+            <span class="text-[#d8c39e] font-bold tracking-wider">{camp.index} // 07</span>
+          </div>
+
+          <div class="hidden md:flex items-center gap-2.5">
+            <span class="text-white/50 uppercase tracking-widest text-[10px] sm:text-xs">ELEVASI</span>
+            <span class="text-white font-bold tracking-wider">{camp.elevation || "±650 MDPL"}</span>
+          </div>
+
+          <div class="hidden lg:flex items-center gap-2.5">
+            <span class="text-white/50 uppercase tracking-widest text-[10px] sm:text-xs">TIER</span>
+            <span class="text-[#d8c39e] font-bold tracking-wider">{camp.tier}</span>
+          </div>
+
         </div>
 
-        <!-- Metadata Columns + CTA Button -->
-        <div class="max-w-[1680px] mx-auto px-6 sm:px-10 lg:px-14 xl:px-20 py-6 sm:py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          
-          <!-- Left Specs Group (SEASON, KAPASITAS, INDEX, ELEVASI) -->
-          <div class="flex flex-wrap items-center gap-6 sm:gap-10 text-xs sm:text-sm font-mono-tag">
-            
-            <div class="flex items-center gap-2.5">
-              <span class="text-white/50 uppercase tracking-widest text-[10px] sm:text-xs">SEASON</span>
-              <span class="text-white font-bold tracking-wider">ALL YEAR</span>
-            </div>
-
-            <div class="flex items-center gap-2.5">
-              <span class="text-white/50 uppercase tracking-widest text-[10px] sm:text-xs">KAPASITAS</span>
-              <span class="text-white font-bold tracking-wider">{camp.capacity}</span>
-            </div>
-
-            <div class="flex items-center gap-2.5">
-              <span class="text-white/50 uppercase tracking-widest text-[10px] sm:text-xs">INDEX</span>
-              <span class="text-[#d8c39e] font-bold tracking-wider">{camp.index} // 07</span>
-            </div>
-
-            <div class="hidden md:flex items-center gap-2.5">
-              <span class="text-white/50 uppercase tracking-widest text-[10px] sm:text-xs">ELEVASI</span>
-              <span class="text-white font-bold tracking-wider">{camp.elevation || "±650 MDPL"}</span>
-            </div>
-
-            <div class="hidden lg:flex items-center gap-2.5">
-              <span class="text-white/50 uppercase tracking-widest text-[10px] sm:text-xs">TIER</span>
-              <span class="text-[#d8c39e] font-bold tracking-wider">{camp.tier}</span>
-            </div>
-
-          </div>
-
-          <!-- Right Action Button: Pesan Sekarang (Direct Online Booking ke Netlify) -->
-          <div class="flex items-center gap-3">
-            <a 
-              href="https://jolotundo.netlify.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center justify-between sm:justify-center gap-3 px-6 sm:px-8 py-3.5 bg-black/80 hover:bg-black text-[#f4efe6] backdrop-blur-md border border-white/25 font-mono-tag text-xs font-bold uppercase tracking-wider transition-all duration-200 hover:border-white shadow-2xl w-full sm:w-auto"
-            >
-              <span>Pesan Sekarang</span>
-              <span>↗</span>
-            </a>
-          </div>
-
+        <!-- Right Action Button: Pesan Sekarang -->
+        <div class="flex items-center gap-3">
+          <a 
+            href="https://jolotundo.netlify.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-between sm:justify-center gap-3 px-6 sm:px-8 py-3 bg-black/80 hover:bg-black text-[#f4efe6] backdrop-blur-md border border-white/25 font-mono-tag text-xs font-bold uppercase tracking-wider transition-all duration-200 hover:border-white shadow-2xl w-full sm:w-auto"
+          >
+            <span>Pesan Sekarang</span>
+            <span>↗</span>
+          </a>
         </div>
 
       </div>

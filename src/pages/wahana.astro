@@ -121,7 +121,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
     <!-- ========================================================================= -->
     <header 
       id="wahana-hero" 
-      class="relative h-screen h-[100dvh] min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-[#141110] text-[#f4efe6] select-none"
+      class="relative h-[100svh] min-h-[580px] sm:min-h-[660px] lg:min-h-[720px] w-full flex flex-col justify-between overflow-hidden bg-[#141110] text-[#f4efe6] px-6 sm:px-10 lg:px-14 xl:px-20 pb-8 pt-24 select-none"
     >
       <!-- Parallax Translate-Y Background Layer -->
       <div 
@@ -141,19 +141,19 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
         <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
       </div>
 
-      <!-- Top Spacer to clear floating pill navbar -->
-      <div class="h-20 sm:h-28 shrink-0"></div>
+      <!-- Top Spacer for floating pill navbar -->
+      <div class="relative z-10 w-full"></div>
 
       <!-- Center Display Typography (Pure River Breeze Clean Brutalist-Luxury) -->
-      <div class="relative z-10 flex flex-col items-center justify-center text-center px-5 max-w-4xl mx-auto my-auto w-full py-4 sm:py-8">
+      <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-4xl mx-auto my-auto w-full py-4">
         
         <!-- Subtle Monospaced Eyebrow Kicker -->
-        <span class="text-[10px] sm:text-xs font-mono-tag tracking-[0.2em] sm:tracking-[0.28em] text-[#d8c39e] uppercase mb-3 sm:mb-5 block">
+        <span class="text-xs sm:text-sm md:text-base font-mono-tag tracking-[0.2em] sm:tracking-[0.28em] text-[#d8c39e] uppercase mb-3 sm:mb-5 block">
           — FIELD GUIDE & RECREATION
         </span>
 
         <!-- Clean, Powerful & Elegant Title -->
-        <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-[-0.03em] text-white leading-[1.02] sm:leading-[0.96] font-sans drop-shadow-lg"> 
+        <h1 class="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.25rem] font-normal tracking-[-0.03em] text-white leading-[1.02] sm:leading-[0.96] font-sans drop-shadow-lg"> 
           Wahana & Rekreasi.
         </h1>
 
@@ -163,7 +163,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
         </p>
 
         <!-- Clean Subtle Action Links -->
-        <div class="flex items-center gap-3 sm:gap-6 mt-6 sm:mt-10 text-[11px] sm:text-xs font-mono-tag tracking-wider uppercase">
+        <div class="flex items-center gap-3 sm:gap-6 mt-6 sm:mt-8 text-[11px] sm:text-xs font-mono-tag tracking-wider uppercase">
           <a 
             href="https://wa.me/6282229500998?text=Halo%20Admin%20Jolotundo%2C%20saya%20tertarik%20tanya%20info%20dan%20reservasi%20wahana%20rekreasi."
             target="_blank"
@@ -183,17 +183,14 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
         </div>
       </div>
 
-      <!-- Bottom Metadata Bar: Clean Single Row on Mobile, Full on Desktop -->
-      <div class="relative z-10 w-full px-5 sm:px-12 lg:px-16 pb-4 sm:pb-8 pt-3 border-t border-white/15 bg-gradient-to-t from-black/85 via-black/40 to-transparent shrink-0">
-        <div class="max-w-[1680px] mx-auto flex items-center justify-center gap-2 text-[10px] sm:text-xs font-mono-tag tracking-wider sm:tracking-widest uppercase text-white/70">
-          
-          <div class="flex items-center gap-2 sm:gap-6 text-white/60 shrink-0">
-            <span class="hidden sm:inline">06 KLUSTER AKTIVITAS</span>
-            <span class="hidden sm:inline">•</span>
-            <span>ELEVASI ±650 MDPL</span>
-            <span>•</span>
-            <span class="text-[#d8c39e] font-bold">ALL SEASONS</span>
-          </div>
+      <!-- Bottom Metadata Bar: Matching Homepage Hero Ticker -->
+      <div class="relative z-10 w-full max-w-[1680px] mx-auto pt-5 border-t border-white/20 flex items-center justify-center gap-2 text-xs font-mono-tag tracking-wider uppercase text-white/70 shrink-0">
+        <div class="flex items-center gap-3 sm:gap-6 text-white/70 shrink-0">
+          <span class="hidden sm:inline">06 KLUSTER AKTIVITAS</span>
+          <span class="hidden sm:inline">•</span>
+          <span>ELEVASI ±650 MDPL</span>
+          <span>•</span>
+          <span class="text-[#d8c39e] font-bold">ALL SEASONS</span>
         </div>
       </div>
     </header>
