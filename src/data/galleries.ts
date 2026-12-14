@@ -157,7 +157,7 @@ export function getCampGalleryImages(camp: {
     { src: camp.editorialImage || camp.image, caption: camp.name, subtitle: camp.setting },
     { src: '/images/accommodations/deluxe/front2.avif', caption: 'Kabin & Tenda Kayu', subtitle: 'Arsitektur Alami Pegunungan' },
     { src: '/images/accommodations/rivercamp/river1.avif', caption: 'Aliran Sungai Alami', subtitle: 'Kesejukan Air Lereng Wilis' },
-    { src: '/images/grill/paket-grill-big.jpg', caption: 'Paket Barbeque Grill', subtitle: 'Pesta Panggang Daging Segar' },
+    { src: '/images/grill/paket-komplit-ber4.avif', caption: 'Paket Barbeque Grill', subtitle: 'Pesta Panggang Daging Segar' },
     { src: '/images/upgrade/paket-c-campfire-choice.jpg', caption: 'Api Unggun Malam Hari', subtitle: 'Kehangatan di Tengah Dingin' },
   ];
 }

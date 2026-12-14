@@ -1,55 +1,96 @@
 ---
 import siteData from '../data/siteData.json';
 
-// Data Resmi 4 Paket Barbeque Grill & Rental Gear (GoUncharted Sticky Split-Scroll Architecture)
+// Data Resmi 3 Paket Barbeque Grill & Suki Jolotundo (GoUncharted Sticky Split-Scroll Architecture)
 const grillPackages = [
   {
     index: "01",
     num: "01",
-    category: "Family & Group Feast",
-    title: "Paket Grill Big Size",
-    badge: "PALING FAVORIT",
-    price: "Rp 200.000",
-    statement: "Porsi komplit pesta barbeque outdoor untuk keluarga dan rombongan di depan kabin atau tenda, menyatu dengan kehangatan api dan sejuknya kanopi pinus Gunung Wilis.",
+    category: "Grill + Suki Feast",
+    title: "Paket Komplit Ber 4 (Grill + Suki)",
+    badge: "PALING KOMPLIT",
+    price: "Rp 250.000",
+    priceUnit: "/paket",
+    statement: "Paket pesta barbeque dan suki paling lengkap untuk 4 orang di tengah sejuknya hutan pinus, memadukan pilihan daging premium, isian suki, sayuran segar, dan 3 varian saus spesial.",
     specs: [
-      { label: "KAPASITAS", value: "4 s/d 6 Orang" },
-      { label: "ISIAN DAGING", value: "Beef Slice + Sosis + Dumpling" },
-      { label: "PELENGKAP", value: "Selada, Bombay, Margarin & Saus" }
+      { label: "PORSI IDEAL", value: "Untuk 4 Orang" },
+      { label: "SAUS LENGKAP", value: "BBQ + Blackpepper + Tomyum" },
+      { label: "TOTAL MENU", value: "12 Item (Grill + Suki)" }
     ],
-    image: "/images/grill/paket-grill-big.jpg",
-    waText: "Halo Admin Jolotundo, saya ingin memesan *Paket Grill Big Size* (Rp 200.000) untuk melengkapi liburan menginap saya."
+    items: [
+      { name: "Beef Slice", qty: "200gr" },
+      { name: "Saikoro", qty: "100gr" },
+      { name: "Chicken Fillet", qty: "200gr" },
+      { name: "Dumpling Keju", qty: "8 pcs" },
+      { name: "Bakso Salmon", qty: "8 pcs" },
+      { name: "Sosis", qty: "8 pcs" },
+      { name: "Selada", qty: "200gr" },
+      { name: "Bombay", qty: "200gr" },
+      { name: "Enoki", qty: "100gr" },
+      { name: "Saus BBQ", qty: "100ml" },
+      { name: "Saus Blackpepper", qty: "100ml" },
+      { name: "Saos Tomyum", qty: "100ml" }
+    ],
+    addOn: null,
+    image: "/images/grill/paket-komplit-ber4.avif",
+    waText: "Halo Admin Jolotundo, saya ingin memesan *Paket Komplit Ber 4 (Grill + Suki)* (Rp 250.000/paket) untuk melengkapi liburan menginap saya."
   },
   {
     index: "02",
     num: "02",
-    category: "Couple & Small Family",
-    title: "Paket Grill Small Size",
-    badge: "BEST SELLER PASANGAN",
-    price: "Rp 130.000",
-    statement: "Menu barbeque intim yang sempurna untuk pasangan atau keluarga kecil, menyatu dengan syahdunya malam pegunungan dan alunan gemericik air sungai alami.",
+    category: "Signature Sharing Feast",
+    title: "Paket Kenyang",
+    badge: "FAVORIT KELUARGA",
+    price: "Rp 175.000",
+    priceUnit: "/paket",
+    statement: "Sajian grill super puas dengan kombinasi lengkap beef slice, saikoro juicy, chicken fillet, aneka olahan ikan & keju, jamur enoki, serta saus BBQ autentik.",
     specs: [
-      { label: "KAPASITAS", value: "2 s/d 3 Orang" },
-      { label: "ISIAN DAGING", value: "Daging Sapi Segar + Sosis Pilihan" },
-      { label: "PELENGKAP", value: "Sayuran Segar, Margarin & Saus BBQ" }
+      { label: "PORSI IDEAL", value: "2 s/d 3 Orang" },
+      { label: "SAUS BAWAAN", value: "Saus BBQ 100ml" },
+      { label: "OPSI ADD-ON", value: "Saos Blackpepper (+5k)" }
     ],
-    image: "/images/grill/paket-grill-small.jpg",
-    waText: "Halo Admin Jolotundo, saya ingin memesan *Paket Grill Small Size* (Rp 130.000) untuk melengkapi liburan menginap saya."
+    items: [
+      { name: "Beef Slice", qty: "150gr" },
+      { name: "Saikoro", qty: "100gr" },
+      { name: "Chicken Fillet", qty: "100gr" },
+      { name: "Dumpling Keju", qty: "6 pcs" },
+      { name: "Bakso Salmon", qty: "6 pcs" },
+      { name: "Sosis", qty: "6 pcs" },
+      { name: "Selada", qty: "100gr" },
+      { name: "Bombay", qty: "100gr" },
+      { name: "Enoki", qty: "50gr" },
+      { name: "Saus BBQ", qty: "100ml" }
+    ],
+    addOn: "Add-On: Saos Blackpepper (+Rp 5.000)",
+    image: "/images/grill/paket-kenyang.avif",
+    waText: "Halo Admin Jolotundo, saya ingin memesan *Paket Kenyang* (Rp 175.000/paket) untuk melengkapi liburan menginap saya."
   },
   {
     index: "03",
     num: "03",
-    category: "Extra Meat Lovers",
-    title: "Add-On Beef Slice 500g",
-    badge: "100% FRESH BEEF",
-    price: "Rp 99.000",
-    statement: "Tambahan irisan daging sapi segar berkualitas premium 500 gram dengan marbling lembut, siap dipanggang sepuasnya tanpa khawatir kehabisan santapan.",
+    category: "Couple Intimate Grill",
+    title: "Paket Berdua",
+    badge: "BEST SELLER PASANGAN",
+    price: "Rp 120.000",
+    priceUnit: "/paket",
+    statement: "Menu barbeque hangat yang pas untuk berdua di depan tenda atau kabin, ditemani irisan beef slice, sosis, dumpling keju, sayuran segar, dan saus blackpepper pilihan.",
     specs: [
-      { label: "BERAT PORSI", value: "500 Gram Bersih" },
-      { label: "JENIS DAGING", value: "Marbled Beef Sukiyaki Cut" },
-      { label: "BUMBU", value: "Marinasi Gurih Manis + Wijen" }
+      { label: "PORSI IDEAL", value: "Untuk 2 Orang" },
+      { label: "SAUS BAWAAN", value: "Saus Blackpepper 100ml" },
+      { label: "OPSI ADD-ON", value: "Saos BBQ 100ml (+5k)" }
     ],
-    image: "/images/grill/addon-beef-slice.jpg",
-    waText: "Halo Admin Jolotundo, saya ingin memesan *Add-On Beef Slice 500g* (Rp 99.000) untuk melengkapi liburan menginap saya."
+    items: [
+      { name: "Beef Slice", qty: "150gr" },
+      { name: "Sosis", qty: "4 pcs" },
+      { name: "Bakso Salmon", qty: "4 pcs" },
+      { name: "Dumpling Keju", qty: "4 pcs" },
+      { name: "Selada", qty: "100gr" },
+      { name: "Bombay", qty: "50gr" },
+      { name: "Saus Blackpepper", qty: "100ml" }
+    ],
+    addOn: "Add-On: Saos BBQ 100ml (+Rp 5.000)",
+    image: "/images/grill/paket-grill-small.jpg",
+    waText: "Halo Admin Jolotundo, saya ingin memesan *Paket Berdua* (Rp 120.000/paket) untuk melengkapi liburan menginap saya."
   }
 ];
 ---
@@ -132,7 +173,7 @@ const grillPackages = [
                     {pkg.title}
                   </span>
                   <span class="text-[10px] font-mono-tag text-[#d8c39e] uppercase tracking-widest block mt-0.5">
-                    {pkg.price} • {pkg.category}
+                    {pkg.price} {pkg.priceUnit} • {pkg.category}
                   </span>
                 </div>
               </div>
@@ -190,8 +231,13 @@ const grillPackages = [
                 <span>{pkg.category}</span>
                 <span class="text-[#141110]/30">•</span>
                 <span class="text-[#141110] font-bold bg-[#141110]/10 px-2 py-0.5 border border-[#141110]/20">
-                  {pkg.price}
+                  {pkg.price} {pkg.priceUnit}
                 </span>
+                {pkg.badge && (
+                  <span class="text-[10px] font-bold bg-[#141110] text-[#f4efe6] px-2 py-0.5 tracking-widest">
+                    {pkg.badge}
+                  </span>
+                )}
               </div>
 
               <!-- Main Editorial Title -->
@@ -205,7 +251,7 @@ const grillPackages = [
               </blockquote>
 
               <!-- 3-Column Key Metadata Specs -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 py-4 border-y border-[#141110]/15 mb-6">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 py-4 border-y border-[#141110]/15 mb-5">
                 {pkg.specs.map((sp) => (
                   <div>
                     <span class="text-sm sm:text-base font-semibold text-[#141110] block tracking-tight">
@@ -218,8 +264,35 @@ const grillPackages = [
                 ))}
               </div>
 
+              <!-- Detailed Isian Paket Breakdown -->
+              <div class="mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <span class="text-[10px] font-mono-tag font-bold uppercase tracking-[0.2em] text-[#141110]/70">
+                    [ RINCIAN ISIAN PAKET // {pkg.items.length} ITEM ]
+                  </span>
+                  {pkg.addOn && (
+                    <span class="text-[10px] font-mono-tag font-bold uppercase tracking-wider px-2 py-0.5 bg-amber-900/10 text-[#141110] border border-[#141110]/25">
+                      {pkg.addOn}
+                    </span>
+                  )}
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-px bg-[#141110]/15 border border-[#141110]/15">
+                  {pkg.items.map((item) => (
+                    <div class="bg-[#f5f1ea] px-3 py-2 flex items-center justify-between gap-2">
+                      <span class="text-xs font-sans font-medium text-[#141110]/85 truncate">
+                        {item.name}
+                      </span>
+                      <span class="text-[11px] font-mono-tag font-bold text-[#141110] bg-[#141110]/[0.07] px-1.5 py-0.5 shrink-0">
+                        {item.qty}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               <!-- Action Link: Direct Concierge Reservation -->
-              <div class="flex items-center gap-4">
+              <div class="flex flex-wrap items-center gap-4">
                 <a 
                   href={`https://wa.me/${siteData.brand.whatsapp}?text=${encodeURIComponent(pkg.waText)}`}
                   target="_blank"
@@ -229,8 +302,8 @@ const grillPackages = [
                   <span>Pesan Paket BBQ</span>
                   <span>↗</span>
                 </a>
-                <span class="hidden sm:inline-block text-xs font-mono-tag text-[#141110]/50 tracking-wider">
-                  [ DIANTAR LANGSUNG KE TENDA ]
+                <span class="text-[11px] font-mono-tag text-[#141110]/60 tracking-wider">
+                  * Harga belum termasuk pajak 10%
                 </span>
               </div>
 
