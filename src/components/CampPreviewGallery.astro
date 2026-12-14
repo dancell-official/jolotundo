@@ -1,5 +1,6 @@
 ---
 import HorizontalPreviewGallery from './common/HorizontalPreviewGallery.astro';
+import siteData from '../data/siteData.json';
 import { calcGalleryScrollHeightVh, getCampGalleryImages } from '../data/galleries';
 
 interface Props {
@@ -44,5 +45,5 @@ const scrollHeightVh = calcGalleryScrollHeightVh(galleryImages.length, 340, 12);
   priceValue={`Mulai ${camp.priceWeekday}`}
   priceLabel="TARIF RESMI PER MALAM"
   ctaLabel="Pesan Sekarang"
-  ctaHref="https://jolotundo.netlify.app/"
+  ctaHref={siteData.brand.bookingUrl}
 />

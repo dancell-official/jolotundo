@@ -1,5 +1,6 @@
 ---
 import accommodations from '../data/accommodations.json';
+import siteData from '../data/siteData.json';
 
 // Curated 4 featured stays with asymmetrical layout configuration
 const staysConfig = [
@@ -126,7 +127,7 @@ const staysConfig = [
                       </a>
 
                       <a
-                        href="https://jolotundo.netlify.app/"
+                        href={siteData.brand.bookingUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 bg-[#f4efe6] hover:bg-white text-[#141110] font-mono-tag text-[11px] font-bold uppercase tracking-wider transition-all duration-200 border border-[#f4efe6] hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] whitespace-nowrap"

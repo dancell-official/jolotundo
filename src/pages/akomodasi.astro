@@ -5,6 +5,7 @@ import FooterCTA from '../components/FooterCTA.astro';
 import GrillStickyScroll from '../components/GrillStickyScroll.astro';
 import RentalGearSection from '../components/RentalGearSection.astro';
 import '../styles/catalog-cards.css';
+import siteData from '../data/siteData.json';
 import { buildBreadcrumbSchema, getSiteBase } from '../lib/seo';
 
 // Data Lengkap 7 Akomodasi Jolotundo (Varied Dynamic Editorial Grid Architecture)
@@ -180,7 +181,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
         <div class="flex items-center gap-4 shrink-0">
           <span class="hidden md:inline-block text-[#141110]/50 text-[11px]">[ LERENG GUNUNG WILIS • ±650 MDPL ]</span>
           <a
-            href="https://jolotundo.netlify.app/"
+            href={siteData.brand.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 bg-[#141110] hover:bg-black text-[#f4efe6] font-mono-tag text-[11px] font-bold uppercase tracking-wider transition-all duration-200 border border-[#141110] hover:shadow-md whitespace-nowrap"
@@ -268,7 +269,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
                       </a>
 
                       <a
-                        href="https://jolotundo.netlify.app/"
+                        href={siteData.brand.bookingUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-5 py-2.5 bg-[#f4efe6] hover:bg-white text-[#141110] font-mono-tag text-[11px] font-bold uppercase tracking-wider transition-all duration-200 border border-[#f4efe6] hover:shadow-[0_0_20px_rgba(255,255,255,0.3)] whitespace-nowrap"
