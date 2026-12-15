@@ -29,6 +29,8 @@ export function initStickySplitReel({
     if (!section || !reel || !cards.length) return;
 
     let activeIndex = 0;
+    const INACTIVE_CARD_CLASSES = ['opacity-25', 'hover:opacity-60', 'cursor-pointer'];
+    const ACTIVE_CARD_CLASSES = ['opacity-100'];
 
     function setActiveIndex(idx: number) {
       if (idx === activeIndex || !reel) return;
@@ -38,20 +40,16 @@ export function initStickySplitReel({
 
       cards.forEach((card, i) => {
         const quoteWrapper = card.querySelector<HTMLElement>(quoteWrapperSelector);
-        if (i === idx) {
-          card.classList.remove('opacity-25', 'cursor-pointer');
-          card.classList.add('opacity-100');
-          if (quoteWrapper) {
-            quoteWrapper.classList.remove('border-transparent');
-            quoteWrapper.classList.add('border-[#141110]');
-          }
-        } else {
-          card.classList.remove('opacity-100');
-          card.classList.add('opacity-25', 'cursor-pointer');
-          if (quoteWrapper) {
-            quoteWrapper.classList.remove('border-[#141110]');
-            quoteWrapper.classList.add('border-transparent');
-          }
+        const isActive = i === idx;
+
+        // Remove hover:opacity-60 on active cards so hovering the right column
+        // never overrides opacity-100 (hover variants win the Tailwind cascade).
+        card.classList.remove(...(isActive ? INACTIVE_CARD_CLASSES : ACTIVE_CARD_CLASSES));
+        card.classList.add(...(isActive ? ACTIVE_CARD_CLASSES : INACTIVE_CARD_CLASSES));
+
+        if (quoteWrapper) {
+          quoteWrapper.classList.toggle('border-[#141110]', isActive);
+          quoteWrapper.classList.toggle('border-transparent', !isActive);
         }
       });
 
@@ -65,8 +63,11 @@ export function initStickySplitReel({
 
     function onScroll() {
       const windowHeight = window.innerHeight;
+      const sRect = section!.getBoundingClientRect();
+      if (sRect.bottom < -250 || sRect.top > windowHeight + 250) return;
+
       const viewportCenter = windowHeight * 0.45;
-      const focalLine = windowHeight * 0.4;
+      const focalLine = windowHeight * 0.46;
       let closestIdx = activeIndex;
       let minDistance = Infinity;
 
@@ -96,10 +97,9 @@ export function initStickySplitReel({
     }
 
     let isTicking = false;
-    let isIntersecting = false;
 
     function handleScroll() {
-      if (!isTicking && isIntersecting) {
+      if (!isTicking) {
         requestAnimationFrame(() => {
           onScroll();
           isTicking = false;
@@ -108,23 +108,6 @@ export function initStickySplitReel({
       }
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          isIntersecting = entry.isIntersecting;
-          if (isIntersecting) {
-            onScroll();
-          }
-        });
-      },
-      {
-        root: null,
-        threshold: 0,
-        rootMargin: '250px 0px',
-      }
-    );
-
-    observer.observe(section);
     window.addEventListener('scroll', handleScroll, { passive: true });
 
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
