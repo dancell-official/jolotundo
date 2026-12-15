@@ -225,10 +225,11 @@ const activityMetaMap: Record<string, GalleryMetaMap> = {
     'zoo-kandang3.avif': { caption: 'Koridor Kandang & Area Satwa', subtitle: 'Lingkungan Bersih, Sejuk & Ramah Anak', order: 6 },
   },
   spa: {
-    'spa1.jpg': { caption: 'Ruang Treatment Utama', subtitle: 'Suite Bersih & Tenang Berbalut Kayu Jati', order: 1 },
-    'spa2.jpg': { caption: 'Area Refleksi & Foot Spa', subtitle: 'Kursi Santai Ergonomis & Rendaman Herbal', order: 2 },
-    'spa3.jpg': { caption: 'Kamar Privat Massage & Lulur', subtitle: 'Layanan Khusus Tamu Deluxe dengan Rempah Hangat', order: 3 },
-    'spa4.jpg': { caption: 'Sudut Aromaterapi & Teh Herbal', subtitle: 'Minyak Esensial Wilis & Penyegar Tubuh Alami', order: 4 },
+    'spa11.avif': { caption: 'Pavilion Dek Kaca Tepi Sungai', subtitle: 'Area Refleksi Terbuka di Atas Aliran Sungai & Hutan Pinus', order: 1 },
+    'spa15.avif': { caption: 'Deretan Matras Lounge Ergonomis', subtitle: 'Kursi Santai Berbalut Dek Kayu & Pagar Kaca di Atas Bebatuan Kali', order: 2 },
+    'spa12.avif': { caption: 'Sesi Terapi Refleksi View Sungai', subtitle: 'Pijatan Kaki oleh Terapis Berpengalaman Menghadap Lembah & Tenda', order: 3 },
+    'spa14.avif': { caption: 'Penekanan Titik Saraf Refleksi', subtitle: 'Detail Teknik Pijatan Profesional untuk Melancarkan Sirkulasi', order: 4 },
+    'spa13.avif': { caption: 'Relaksasi Beratap Kayu Pinus', subtitle: 'Suasana Teduh Terbuka Menghirup Udara Sejuk Lereng Wilis', order: 5 },
   },
   outbond: {
     'outbond1.avif': { caption: 'Sinergi & Team Building', subtitle: 'Membangun Kekompakan Kelompok', order: 1 },

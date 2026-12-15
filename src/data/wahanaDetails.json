@@ -222,8 +222,8 @@
     "elevation": "±650 MDPL",
     "tagline": "Relaksasi Alami di Tengah Teduhnya Hutan Pinus",
     "headline": "Relaksasi Alami di Tengah Teduhnya Hutan Pinus",
-    "image": "/images/activities/forest-spa.jpg",
-    "heroImage": "/images/activities/forest-spa.jpg",
+    "image": "/images/activities/spa/spa11.avif",
+    "heroImage": "/images/activities/spa/spa11.avif",
     "category": "wellness",
     "contactType": "personal",
     "priceStarting": "Rp 60.000",
@@ -234,10 +234,10 @@
       { "label": "MINYAK", "value": "Rempah Alami" }
     ],
     "gallery": [
-      { "src": "/images/activities/spa/spa1.jpg", "caption": "Ruang Treatment Utama", "subtitle": "Suite Bersih & Tenang Berbalut Kayu Jati" },
-      { "src": "/images/activities/spa/spa2.jpg", "caption": "Area Refleksi & Foot Spa", "subtitle": "Kursi Santai Ergonomis & Rendaman Herbal" },
-      { "src": "/images/activities/spa/spa3.jpg", "caption": "Kamar Privat Massage & Lulur", "subtitle": "Layanan Khusus Tamu Deluxe dengan Rempah Hangat" },
-      { "src": "/images/activities/spa/spa4.jpg", "caption": "Sudut Aromaterapi & Teh Herbal", "subtitle": "Minyak Esensial Wilis & Penyegar Tubuh Alami" }
+      { "src": "/images/activities/spa/spa11.avif", "caption": "Pavilion Dek Kaca Tepi Sungai", "subtitle": "Area Refleksi Terbuka di Atas Aliran Sungai & Hutan Pinus" },
+      { "src": "/images/activities/spa/spa15.avif", "caption": "Deretan Matras Lounge Ergonomis", "subtitle": "Kursi Santai Berbalut Dek Kayu & Pagar Kaca di Atas Bebatuan Kali" },
+      { "src": "/images/activities/spa/spa12.avif", "caption": "Sesi Terapi Refleksi View Sungai", "subtitle": "Pijatan Kaki oleh Terapis Berpengalaman Menghadap Lembah & Tenda" },
+      { "src": "/images/activities/spa/spa14.avif", "caption": "Penekanan Titik Saraf Refleksi", "subtitle": "Detail Teknik Pijatan Profesional untuk Melancarkan Sirkulasi" }
     ],
     "packageSection": {
       "kicker": "THE PACKAGES",
