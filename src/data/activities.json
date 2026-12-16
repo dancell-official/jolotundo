@@ -94,5 +94,21 @@
       { "label": "LEVEL RELAKSASI", "value": "Menenangkan & Deep Rest" },
       { "label": "TREATMENT UTAMA", "value": "Aromaterapi Herbal Wilis" }
     ]
+  },
+  {
+    "id": "paintball",
+    "index": "07",
+    "tag": "TACTICAL WAR & SHOOTING TARGET",
+    "name": "Jolotundo Paintball",
+    "headline": "Feel The Game, Own The Moment.",
+    "tagline": "Uji ketangkasan, strategi, dan kekompakan tim Anda melalui keseruan bermain paintball di tengah arena alam terbuka Jolotundo bersama instruktur berpengalaman.",
+    "image": "/images/activities/paintball/DSC08653.avif",
+    "metrics": [
+      { "label": "ARENA TEMPUR", "value": "Hutan Pinus & Barikade" },
+      { "label": "PILIHAN PAKET", "value": "War (150K) & Target (50K)" },
+      { "label": "ALOKASI PELURU", "value": "5 — 50 Peluru / Orang" },
+      { "label": "KAPASITAS", "value": "Perorangan & Min. 25 Pax" },
+      { "label": "SAFETY GEAR", "value": "Marker, Goggles & Vest" }
+    ]
   }
 ]

@@ -12,10 +12,11 @@ const categories = [
   { id: "equestrian", label: "Wisata Berkuda" },
   { id: "wellness", label: "Pine Forest Spa" },
   { id: "edukasi", label: "Mini Zoo Edupark" },
-  { id: "outbound", label: "Outbound B2B" }
+  { id: "outbound", label: "Outbound B2B" },
+  { id: "paintball", label: "Paintball" }
 ];
 
-// Koleksi 6 Sektor Aktivitas & Wahana Jolotundo (Editorial Grid Architecture 1:1 Akomodasi)
+// Koleksi 7 Sektor Aktivitas & Wahana Jolotundo (Editorial Grid Architecture 1:1 Akomodasi)
 const activities = [
   {
     index: "01",
@@ -94,6 +95,19 @@ const activities = [
     pills: ["Mulai Rp 25.000 / Org", "9 Fasilitas Include", "Trainer & Sound System", "Spanduk & P3K"],
     image: "/images/activities/outbond/outbond1.avif",
     gridClass: "grid-col-5 camp-card-hero"
+  },
+  {
+    index: "07",
+    id: "paintball",
+    name: "Jolotundo Paintball",
+    category: "paintball",
+    tier: "Tactical War & Shooting",
+    setting: "Pine Combat Arena",
+    capacity: "Personal & Min. 25 Pax",
+    tagline: "Uji ketangkasan, strategi, dan kekompakan tim Anda melalui keseruan bermain paintball di tengah arena alam terbuka Jolotundo bersama instruktur berpengalaman.",
+    pills: ["War Rp 150K (Min. 25)", "Shooting Target Rp 50K", "Marker, Goggles & Vest", "Team Marshall"],
+    image: "/images/activities/paintball/DSC08653.avif",
+    gridClass: "grid-col-full camp-card-panorama"
   }
 ];
 const siteBase = getSiteBase(Astro.site);
@@ -105,9 +119,9 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
 
 <Layout 
   title="Wahana & Rekreasi — Jolotundo Glamping & Edupark"
-  description="Wahana seru di Jolotundo Nganjuk: ATV Adventure, Jeep Offroad 4x4, berkuda, Mini Zoo ramah anak, forest spa, dan outbound gathering."
+  description="Wahana seru di Jolotundo Nganjuk: ATV Adventure, Jeep Offroad 4x4, berkuda, paintball arena, Mini Zoo ramah anak, forest spa, dan outbound gathering."
   image="/og-image.jpg"
-  keywords="jolotundo, wahana jolotundo, atv jolotundo, jeep offroad nganjuk, mini zoo jolotundo, berkuda nganjuk, outbound jolotundo"
+  keywords="jolotundo, wahana jolotundo, paintball jolotundo, atv jolotundo, jeep offroad nganjuk, mini zoo jolotundo, berkuda nganjuk, outbound jolotundo"
   schema={breadcrumbSchema}
 >
   <!-- Floating Expanding Pill Navbar -->
@@ -130,8 +144,8 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
         style="transform: translate3d(0, 0px, 0);"
       >
         <img 
-          src="/images/activities/horse/horse1.avif" 
-          alt="Wana Wisata & Rekreasi Jolotundo Glamping & Edupark" 
+          src="/images/activities/paintball/DSC08653.avif" 
+          alt="Aksi Paintball Arena & Wana Wisata Jolotundo Glamping & Edupark" 
           class="w-full h-full object-cover object-center scale-105"
           fetchpriority="high"
           loading="eager"
@@ -159,7 +173,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
 
         <!-- Simple, Clean & Poetic Subtitle -->
         <p class="text-xs sm:text-base md:text-lg font-sans text-white/80 max-w-md sm:max-w-xl mx-auto mt-3 sm:mt-5 drop-shadow leading-relaxed font-light">
-          Petualangan alam bebas di lereng Gunung Wilis. Dari pacuan adrenalin ATV & Jeep Offroad hingga ketenangan berkuda dan eduwisata ramah keluarga.
+          Petualangan alam bebas di lereng Gunung Wilis. Dari pacuan adrenalin ATV, Jeep Offroad &amp; Paintball Arena hingga ketenangan berkuda, Forest Spa, dan eduwisata ramah keluarga.
         </p>
 
         <!-- Clean Subtle Action Links -->
@@ -186,7 +200,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
       <!-- Bottom Metadata Bar: Matching Homepage Hero Ticker -->
       <div class="relative z-10 w-full max-w-[1680px] mx-auto pt-5 border-t border-white/20 flex items-center justify-center gap-2 text-xs font-mono-tag tracking-wider uppercase text-white/70 shrink-0">
         <div class="flex items-center gap-3 sm:gap-6 text-white/70 shrink-0">
-          <span class="hidden sm:inline">06 KLUSTER AKTIVITAS</span>
+          <span class="hidden sm:inline">07 KLUSTER AKTIVITAS</span>
           <span class="hidden sm:inline">•</span>
           <span>ELEVASI ±650 MDPL</span>
           <span>•</span>
@@ -224,13 +238,13 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
 
     </header>
 
-    <!-- Sub-Bar / Metadata Divider: "KATALOG / 05 WAHANA & REKREASI" -->
+    <!-- Sub-Bar / Metadata Divider: "KATALOG / 07 WAHANA & REKREASI" -->
     <div class="px-6 sm:px-10 lg:px-14 xl:px-20 max-w-[1680px] mx-auto mb-8 sm:mb-10">
       <div class="flex items-center justify-between py-3.5 border-b border-[#141110]/15 text-xs font-mono-tag text-[#141110]/70 uppercase tracking-wider">
         <div class="flex items-center gap-2">
           <span class="font-bold text-[#141110]">KATALOG</span>
           <span class="text-[#141110]/40">/</span>
-          <span>06 WAHANA & REKREASI</span>
+          <span>07 WAHANA & REKREASI</span>
         </div>
         <div class="hidden sm:flex items-center gap-2 text-[#141110]/50 text-[11px]">
           <span>[ LERENG GUNUNG WILIS • ±650 MDPL ]</span>

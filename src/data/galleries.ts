@@ -181,6 +181,7 @@ const activityFolderMap: Record<string, string> = {
   'outbound-gathering': 'outbond',
   outbound: 'outbond',
   outbond: 'outbond',
+  paintball: 'paintball',
 };
 
 const activityMetaMap: Record<string, GalleryMetaMap> = {
@@ -240,6 +241,15 @@ const activityMetaMap: Record<string, GalleryMetaMap> = {
     'outbond6.avif': { caption: 'Leadership & Ice Breaking', subtitle: 'Mencairkan Suasana & Eratkan Komunikasi', order: 6 },
     'outbond7.avif': { caption: 'Gathering Korporat & BUMN', subtitle: 'Paket Lengkap All-Inclusive', order: 7 },
     'outbond8.avif': { caption: 'Momen Kebersamaan Berkesan', subtitle: 'Energi Positif untuk Tim Anda', order: 8 },
+  },
+  paintball: {
+    'DSC08653.avif': { caption: 'Aksi Pertempuran Hutan Pinus', subtitle: 'Simulasi Tempur Taktis Mengandalkan Teknik Lindung & Bidik', order: 1 },
+    'DSC08618.avif': { caption: 'Briefing Arena & Formasi Regu', subtitle: 'Pendampingan Team Marshall Sebelum Memasuki Zona Tempur', order: 2 },
+    'DSC08644.avif': { caption: 'Manuver Balik Barikade Arena', subtitle: 'Rintangan Alami & Bunker Taktis Memacu Ketangkasan Pemain', order: 3 },
+    'DSC08637.avif': { caption: 'Koordinasi Strategi & Komunikasi Tim', subtitle: 'Melatih Sinergi Taktik dan Kepemimpinan di Medan Terbuka', order: 4 },
+    'DSC08622.avif': { caption: 'Kesiapan Marker & Pelindung Penuh', subtitle: 'Dilengkapi Senjata Paintball, Masker Goggles & Body Protektor', order: 5 },
+    'DSC08663.avif': { caption: 'Teknik Penyamaran di Balik Pinus', subtitle: 'Memanfaatkan Pepohonan Rimbun Lereng Wilis Sebagai Pelindung', order: 6 },
+    'DSC08677.avif': { caption: 'Kerjasama Duet Penyerangan', subtitle: 'Kompak Menjaga Sisi Kawan Menembus Pertahanan Lawan', order: 7 },
   },
 };
 

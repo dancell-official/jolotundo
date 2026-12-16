@@ -430,5 +430,78 @@
       "Dapat dikombinasikan dengan paket makan prasmanan resto dan akomodasi glamping.",
       "Invoice resmi dan proposal penawaran B2B dapat diterbitkan untuk administrasi kantor."
     ]
+  },
+  {
+    "id": "paintball",
+    "index": "07",
+    "name": "Jolotundo Paintball",
+    "tier": "Tactical War & Shooting",
+    "setting": "Pine Combat Arena",
+    "elevation": "±650 MDPL",
+    "tagline": "Uji ketangkasan, strategi, dan kekompakan tim di arena alam terbuka Jolotundo dengan perlengkapan keamanan standar dan pendampingan instruktur berpengalaman.",
+    "headline": "Feel The Game, Own The Moment.",
+    "image": "/images/activities/paintball/DSC08653.avif",
+    "heroImage": "/images/activities/paintball/DSC08653.avif",
+    "category": "paintball",
+    "contactType": "personal",
+    "priceStarting": "Rp 50.000",
+    "specs": [
+      { "label": "ARENA", "value": "Hutan Pinus Terbuka" },
+      { "label": "PAKET", "value": "War & Shooting Target" },
+      { "label": "PELURU", "value": "5 — 50 Peluru / Org" },
+      { "label": "SAFETY", "value": "Goggles, Vest & Marshall" }
+    ],
+    "gallery": [
+      { "src": "/images/activities/paintball/DSC08653.avif", "caption": "Aksi Pertempuran Hutan Pinus", "subtitle": "Simulasi Tempur Taktis Mengandalkan Teknik Lindung & Bidik" },
+      { "src": "/images/activities/paintball/DSC08618.avif", "caption": "Briefing Arena & Formasi Regu", "subtitle": "Pendampingan Team Marshall Sebelum Memasuki Zona Tempur" },
+      { "src": "/images/activities/paintball/DSC08644.avif", "caption": "Manuver Balik Barikade Arena", "subtitle": "Rintangan Alami & Bunker Taktis Memacu Ketangkasan Pemain" },
+      { "src": "/images/activities/paintball/DSC08637.avif", "caption": "Koordinasi Strategi & Komunikasi Tim", "subtitle": "Melatih Sinergi Taktik dan Kepemimpinan di Medan Terbuka" },
+      { "src": "/images/activities/paintball/DSC08622.avif", "caption": "Kesiapan Marker & Pelindung Penuh", "subtitle": "Dilengkapi Senjata Paintball, Masker Goggles & Body Protektor" },
+      { "src": "/images/activities/paintball/DSC08663.avif", "caption": "Teknik Penyamaran di Balik Pinus", "subtitle": "Memanfaatkan Pepohonan Rimbun Lereng Wilis Sebagai Pelindung" },
+      { "src": "/images/activities/paintball/DSC08677.avif", "caption": "Kerjasama Duet Penyerangan", "subtitle": "Kompak Menjaga Sisi Kawan Menembus Pertahanan Lawan" }
+    ],
+    "packageSection": {
+      "kicker": "THE PACKAGES",
+      "headline": "Feel The Game, Own The Moment.",
+      "narrative": "Uji ketangkasan, strategi, dan kekompakan tim Anda melalui keseruan bermain paintball di tengah arena alam terbuka Jolotundo. Dikelilingi pepohonan rimbun dan rintangan alami yang menantang, setiap sesi permainan menghadirkan simulasi pertempuran yang memacu adrenalin sekaligus melatih komunikasi. Dilengkapi dengan perlengkapan keamanan berstandar tinggi dan pendampingan instruktur berpengalaman, Jolotundo Paintball menjadi pilihan aktivitas seru yang tak terlupakan bagi rombongan keluarga, komunitas, maupun corporate gathering.",
+      "rows": [
+        {
+          "label": "PAKET WAR PAINTBALL",
+          "value": "Rp 150.000 / orang",
+          "badge": "MINIMAL 25 ORANG",
+          "desc": "Simulasi pertempuran tim di arena alam terbuka (minimal 25 orang). Termasuk Marker (Senjata Paintball), 50 Peluru Paintball/orang, Masker/Goggles, Body Protektor, Seragam Paintball, dan Team Marshall."
+        },
+        {
+          "label": "PAKET SHOOTING TARGET",
+          "value": "Rp 50.000 / orang",
+          "badge": "TANPA MINIMAL",
+          "desc": "Paket menembak sasaran untuk melatih fokus dan akurasi bidikan. Termasuk Marker (Senjata Paintball), 5 Peluru Paintball/orang, dan Target Sasaran (Papan/Objek Target Khusus)."
+        },
+        {
+          "label": "PERLENGKAPAN KEAMANAN",
+          "value": "Masker/Goggles, Body Protektor & Seragam",
+          "desc": "Standar perlengkapan pelindung lengkap mencakup pelindung wajah penuh (goggles), rompi body protektor, dan seragam paintball tempur (khusus Paket War Paintball)."
+        },
+        {
+          "label": "PENDAMPINGAN ARENA",
+          "value": "Team Marshall & Instruktur Pro",
+          "desc": "Setiap sesi diawali briefing pengoperasian marker dan keselamatan arena serta diawasi langsung oleh Team Marshall berpengalaman hingga selesai."
+        }
+      ]
+    },
+    "inclusions": [
+      { "title": "Marker (Senjata Paintball)", "desc": "Unit marker paintball terawat dengan performa tembak stabil di arena maupun zona target." },
+      { "title": "Peluru Paintball (50 Butir War / 5 Butir Target)", "desc": "Alokasi 50 peluru paintball per orang untuk Paket War Paintball atau 5 peluru per orang untuk Paket Shooting Target." },
+      { "title": "Masker / Goggles Pelindung Wajah", "desc": "Pelindung wajah penuh dan kacamata safety wajib selama sesi pertempuran berlangsung (Paket War)." },
+      { "title": "Body Protektor & Seragam Paintball", "desc": "Rompi pelindung badan dan setelan seragam tempur kamuflase lengkap untuk kenyamanan bermanuver (Paket War)." },
+      { "title": "Team Marshall & Instruktur Lapangan", "desc": "Pendampingan wasit arena berpengalaman dari briefing keselamatan hingga akhir permainan." },
+      { "title": "Arena Alam Terbuka & Target Sasaran", "desc": "Area pertempuran rimba pinus dengan barikade alami untuk Paket War serta papan/objek target khusus untuk Shooting Target." }
+    ],
+    "rules": [
+      "Paket War Paintball berlaku ketentuan minimal pemesanan 25 orang per sesi.",
+      "Paket Shooting Target terbuka untuk perorangan maupun keluarga tanpa syarat minimal peserta.",
+      "Peserta wajib selalu mengenakan masker/goggles selama berada di dalam arena permainan sesuai arahan Team Marshall.",
+      "Reservasi rombongan/corporate dapat menghubungi 0822 4982 9998 atau personal & keluarga ke 0822 2950 0998."
+    ]
   }
 ]

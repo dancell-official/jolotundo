@@ -127,7 +127,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
           <span class="text-white/90 font-medium truncate">{activity.setting || "LEMBAH WILIS"}</span>
         </div>
         <div class="flex items-center gap-3 sm:gap-6 text-white/70 shrink-0">
-          <span class="hidden sm:inline">SEKTOR {activity.index} // 06</span>
+          <span class="hidden sm:inline">SEKTOR {activity.index} // {String(wahanaDetails.length).padStart(2, '0')}</span>
           <span class="hidden sm:inline">•</span>
           <span>{activity.elevation || "±650 MDPL"}</span>
           <span>•</span>
