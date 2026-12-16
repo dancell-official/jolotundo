@@ -104,8 +104,8 @@ const groundMetaMap: GalleryMetaMap = {
 const indianMetaMap: GalleryMetaMap = {
   'indian1.avif': { caption: 'Fasad Utama Indian Camp', subtitle: 'Nuansa Etnik Unik di Hutan Pinus', order: 1 },
   'indian2.avif': { caption: 'Tenda Indian & Area Kanopi', subtitle: 'Petualangan Hangat di Tengah Alam', order: 2 },
-  'indian3.avif': { caption: 'Kesejukan Kanopi Pinus', subtitle: 'Udara Bersih Pegunungan Wilis', order: 3 },
-  'indian4.avif': { caption: 'Tenda Kerucut Etnik & Santai', subtitle: 'Kenyamanan Berkemah Eksklusif', order: 4 },
+  'indian3.avif': { caption: 'Kesejukan Kanopi Pinus', subtitle: 'Area Dome Santai & Lampu Hangat di Tengah Kabut Pinus', order: 3 },
+  'indian4.avif': { caption: 'Tenda Kerucut Etnik & Santai', subtitle: 'Panorama Klaster Indian Camp & Tepi Aliran Sungai', order: 4 },
   'indian5.avif': { caption: 'Area Bersantai & Piknik', subtitle: 'Fasilitas Lengkap Bersama Sahabat & Keluarga', order: 5 },
 };
 
