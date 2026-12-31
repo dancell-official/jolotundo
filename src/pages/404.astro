@@ -1,6 +1,6 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Navbar from '../components/Navbar.astro';
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
 
 const quickLinks = [
   {
@@ -8,35 +8,35 @@ const quickLinks = [
     tag: "BERANDA",
     title: "Kembali ke Halaman Utama",
     desc: "Mulai ulang eksplorasi dari halaman depan Jolotundo.",
-    href: "/"
+    href: "/",
   },
   {
     index: "02",
     tag: "GLAMPING",
     title: "Koleksi Akomodasi & Tenda",
     desc: "Deluxe, Superior, Korean, Indian, River, Pinus & Ground.",
-    href: "/akomodasi/"
+    href: "/akomodasi/",
   },
   {
     index: "03",
     tag: "WAHANA",
     title: "Wahana & Rekreasi",
     desc: "ATV, Jeep Offroad 4x4, Berkuda, Mini Zoo & Outbound.",
-    href: "/wahana/"
+    href: "/wahana/",
   },
   {
     index: "04",
     tag: "DENAH 2D",
     title: "Lokasi & Peta Masterplan",
     desc: "Rute menuju Desa Bajulan dan denah interaktif 100 kavling.",
-    href: "/lokasi/"
+    href: "/lokasi/",
   },
   {
     index: "05",
     tag: "EVENT",
     title: "Wedding, Aula & Gathering",
     desc: "Venue pernikahan outdoor, sewa Aula & gathering korporat.",
-    href: "/event/"
+    href: "/event/",
   },
   {
     index: "06",
@@ -44,8 +44,8 @@ const quickLinks = [
     title: "Kontak & Reservasi",
     desc: "Hubungi kontak resmi untuk reservasi glamping & outbound.",
     href: "/kontak/",
-    external: false
-  }
+    external: false,
+  },
 ];
 ---
 
@@ -58,7 +58,6 @@ const quickLinks = [
 
   <main class="min-h-screen bg-[#141110] text-[#f4efe6] flex flex-col justify-between pt-32 sm:pt-40 pb-16 sm:pb-24 px-6 sm:px-10 lg:px-14 xl:px-20 selection:bg-[#d8c39e] selection:text-[#141110]">
     <div class="max-w-[1680px] w-full mx-auto flex flex-col gap-12 sm:gap-16">
-      
       <!-- Top Coordinate & Error Meta Header -->
       <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/15">
         <div class="flex items-center gap-3">
@@ -85,7 +84,9 @@ const quickLinks = [
 
         <div class="lg:col-span-5 flex flex-col gap-6">
           <p class="text-sm sm:text-base text-white/75 font-sans leading-relaxed font-light">
-            Halaman atau rute yang Anda tuju mungkin sudah dipindahkan, salah ketik, atau belum tersedia. Silakan kembali ke jalur utama atau pilih destinasi di bawah ini.
+            Halaman atau rute yang Anda tuju mungkin sudah dipindahkan, salah
+            ketik, atau belum tersedia. Silakan kembali ke jalur utama atau
+            pilih destinasi di bawah ini.
           </p>
 
           <div class="flex flex-col sm:flex-row gap-3">
@@ -146,7 +147,6 @@ const quickLinks = [
           ))}
         </div>
       </section>
-
     </div>
 
     <!-- Bottom Minimalist Copyright -->
@@ -156,4 +156,3 @@ const quickLinks = [
     </div>
   </main>
 </Layout>
-
