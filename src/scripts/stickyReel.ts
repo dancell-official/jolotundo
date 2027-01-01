@@ -20,7 +20,7 @@ export function initStickySplitReel({
   indicatorClassPrefix,
   parallaxLayerSelector,
 }: StickyReelOptions): void {
-  onReady(() => {
+  onReady((signal) => {
     const section = document.getElementById(sectionId);
     const reel = document.getElementById(reelId);
     const cards = document.querySelectorAll<HTMLElement>(cardSelector);
@@ -42,8 +42,6 @@ export function initStickySplitReel({
         const quoteWrapper = card.querySelector<HTMLElement>(quoteWrapperSelector);
         const isActive = i === idx;
 
-        // Remove hover:opacity-60 on active cards so hovering the right column
-        // never overrides opacity-100 (hover variants win the Tailwind cascade).
         card.classList.remove(...(isActive ? INACTIVE_CARD_CLASSES : ACTIVE_CARD_CLASSES));
         card.classList.add(...(isActive ? ACTIVE_CARD_CLASSES : INACTIVE_CARD_CLASSES));
 
@@ -62,6 +60,7 @@ export function initStickySplitReel({
     }
 
     function onScroll() {
+      if (signal.aborted) return;
       const windowHeight = window.innerHeight;
       const sRect = section!.getBoundingClientRect();
       if (sRect.bottom < -250 || sRect.top > windowHeight + 250) return;
@@ -108,7 +107,7 @@ export function initStickySplitReel({
       }
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true, signal });
 
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     window.addEventListener(
@@ -119,8 +118,10 @@ export function initStickySplitReel({
           onScroll();
         }, 150);
       },
-      { passive: true }
+      { passive: true, signal }
     );
+
+    signal.addEventListener('abort', () => clearTimeout(resizeTimer), { once: true });
 
     function scrollToCard(idx: number) {
       const targetCard = cards[idx];

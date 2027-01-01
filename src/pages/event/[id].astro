@@ -40,6 +40,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
   title={`${venue.name} — Jolotundo Glamping`}
   description={seoDesc}
   image="/og-image.jpg"
+  preloadHero={venue.heroImage}
   keywords={`jolotundo, ${venue.name.toLowerCase()}, event jolotundo, venue bajulan nganjuk, ${venue.category.toLowerCase()}`}
   schema={breadcrumbSchema}
 >
@@ -55,30 +56,35 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
       id="event-detail-hero" 
       class="relative h-screen h-[100dvh] min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-[#141110] text-[#f4efe6] select-none"
     >
-      <!-- Parallax Translate-Y Background Layer -->
-      <div 
-        id="hero-parallax-layer" 
-        class="absolute inset-x-0 w-full h-[125%] -top-[12.5%] will-change-transform pointer-events-none z-0"
-        style="transform: translate3d(0, 0px, 0);"
+      <div
+        class="absolute inset-0 overflow-hidden pointer-events-none z-0"
+        data-vt-media={`media-event-${venue.id}`}
       >
-        <img 
-          src={venue.heroImage} 
-          alt={`${venue.name} - Jolotundo Glamping & Culture`}
-          class="w-full h-full object-cover object-center scale-105"
-          fetchpriority="high"
-          loading="eager"
-          decoding="async"
-        />
-        <!-- Atmospheric Vignettes / Dual Scrim for Editorial Typography Contrast -->
-        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90 pointer-events-none"></div>
-        <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
+        <!-- Parallax Translate-Y Background Layer -->
+        <div 
+          id="hero-parallax-layer" 
+          class="absolute inset-x-0 w-full h-[125%] -top-[12.5%] will-change-transform pointer-events-none z-0"
+          style="transform: translate3d(0, 0px, 0);"
+        >
+          <img 
+            src={venue.heroImage} 
+            alt={`${venue.name} - Jolotundo Glamping & Culture`}
+            class="w-full h-full object-cover object-center scale-105"
+            fetchpriority="high"
+            loading="eager"
+            decoding="sync"
+          />
+          <!-- Atmospheric Vignettes / Dual Scrim for Editorial Typography Contrast -->
+          <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90 pointer-events-none"></div>
+          <div class="absolute inset-0 bg-black/20 pointer-events-none"></div>
+        </div>
       </div>
 
       <!-- Top Spacer to clear floating pill navbar -->
       <div class="h-20 sm:h-28 shrink-0"></div>
 
       <!-- Center Display Typography (Pure River Breeze Clean Luxury) -->
-      <div class="relative z-10 flex flex-col items-center justify-center text-center px-5 max-w-4xl mx-auto my-auto w-full py-4 sm:py-8">
+      <div data-vt-hero-copy transition:name="hero-copy" class="relative z-10 flex flex-col items-center justify-center text-center px-5 max-w-4xl mx-auto my-auto w-full py-4 sm:py-8">
         
         <!-- Subtle Monospaced Eyebrow Kicker -->
         <span class="text-[10px] sm:text-xs font-mono-tag tracking-[0.2em] sm:tracking-[0.28em] text-[#d8c39e] uppercase mb-3 sm:mb-5 block">

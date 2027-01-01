@@ -2,7 +2,7 @@ import { onReady } from './domReady';
 
 /** Interactive dual-row draggable & auto-scrolling Google Reviews marquee (pauses off-screen). */
 export function initReviewsMarquee(): void {
-  onReady(() => {
+  onReady((signal) => {
     const section = document.getElementById('ulasan');
     const track1 = document.getElementById('marquee-track-1');
     const track2 = document.getElementById('marquee-track-2');
@@ -16,6 +16,7 @@ export function initReviewsMarquee(): void {
       let startX = 0;
       let dragStartX = 0;
       let animationFrameId: number | null = null;
+      let touchEndTimer: ReturnType<typeof setTimeout> | undefined;
 
       let unitWidth = track.scrollWidth > 0 ? track.scrollWidth / 3 : 1500;
 
@@ -30,7 +31,7 @@ export function initReviewsMarquee(): void {
       }
 
       function loop() {
-        if (!isVisible) {
+        if (!isVisible || signal.aborted) {
           animationFrameId = null;
           return;
         }
@@ -52,7 +53,7 @@ export function initReviewsMarquee(): void {
       }
 
       function startLoop() {
-        if (!animationFrameId && isVisible) {
+        if (!animationFrameId && isVisible && !signal.aborted) {
           animationFrameId = requestAnimationFrame(loop);
         }
       }
@@ -87,20 +88,28 @@ export function initReviewsMarquee(): void {
         if (wrapper) wrapper.style.cursor = 'grabbing';
       });
 
-      window.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        const delta = e.clientX - startX;
-        currentX = dragStartX + delta;
-      });
+      window.addEventListener(
+        'mousemove',
+        (e) => {
+          if (!isDragging) return;
+          const delta = e.clientX - startX;
+          currentX = dragStartX + delta;
+        },
+        { signal }
+      );
 
-      window.addEventListener('mouseup', () => {
-        if (!isDragging) return;
-        isDragging = false;
-        if (wrapper) wrapper.style.cursor = 'grab';
-        if (!wrapper?.matches(':hover')) {
-          isHovered = false;
-        }
-      });
+      window.addEventListener(
+        'mouseup',
+        () => {
+          if (!isDragging) return;
+          isDragging = false;
+          if (wrapper) wrapper.style.cursor = 'grab';
+          if (!wrapper?.matches(':hover')) {
+            isHovered = false;
+          }
+        },
+        { signal }
+      );
 
       track.addEventListener(
         'touchstart',
@@ -128,7 +137,8 @@ export function initReviewsMarquee(): void {
       track.addEventListener('touchend', () => {
         if (!isDragging) return;
         isDragging = false;
-        setTimeout(() => {
+        clearTimeout(touchEndTimer);
+        touchEndTimer = setTimeout(() => {
           isHovered = false;
         }, 400);
       });
@@ -145,15 +155,21 @@ export function initReviewsMarquee(): void {
           if (visible) startLoop();
           else stopLoop();
         },
+        destroy: () => {
+          stopLoop();
+          clearTimeout(touchEndTimer);
+        },
       };
     }
 
     const controller1 = setupTrack(track1, -0.65, 0);
     const controller2 = setupTrack(track2, 0.65, 0.5);
 
-    setTimeout(() => {
-      controller1.updateDimensions();
-      controller2.updateDimensions();
+    const initTimer = setTimeout(() => {
+      if (!signal.aborted) {
+        controller1.updateDimensions();
+        controller2.updateDimensions();
+      }
     }, 100);
 
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -166,7 +182,7 @@ export function initReviewsMarquee(): void {
           controller2.updateDimensions();
         }, 150);
       },
-      { passive: true }
+      { passive: true, signal }
     );
 
     const observer = new IntersectionObserver(
@@ -185,5 +201,17 @@ export function initReviewsMarquee(): void {
     );
 
     observer.observe(section);
+
+    signal.addEventListener(
+      'abort',
+      () => {
+        observer.disconnect();
+        controller1.destroy();
+        controller2.destroy();
+        clearTimeout(initTimer);
+        clearTimeout(resizeTimer);
+      },
+      { once: true }
+    );
   });
 }

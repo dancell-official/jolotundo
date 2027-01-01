@@ -10,7 +10,7 @@ export interface HeroLayerParallaxOptions {
 
 /** Dual-layer sinking parallax for Home Hero, synced with Lenis when available. */
 export function initHomeHeroParallax(): void {
-  onReady(() => {
+  onReady((signal) => {
     const heroSection = document.getElementById('hero-section');
     const heroBg = document.getElementById('hero-parallax-bg');
     const heroContent = document.getElementById('hero-content');
@@ -34,7 +34,7 @@ export function initHomeHeroParallax(): void {
           heroContent.style.opacity = '';
         }
       },
-      { passive: true }
+      { passive: true, signal }
     );
 
     if ('IntersectionObserver' in window) {
@@ -45,13 +45,14 @@ export function initHomeHeroParallax(): void {
         { rootMargin: '100px 0px' }
       );
       obs.observe(heroSection);
+      signal.addEventListener('abort', () => obs.disconnect(), { once: true });
     }
 
     function renderParallax() {
+      if (signal.aborted) return;
       const scrollY = window.scrollY;
       if (scrollY <= heroHeight * 1.25) {
         if (isMobile) {
-          // Mobile: animate background only to avoid text layer re-rasterization
           if (heroBg) {
             heroBg.style.transform = `translate3d(0, ${(scrollY * 0.18).toFixed(1)}px, 0)`;
           }
@@ -76,14 +77,18 @@ export function initHomeHeroParallax(): void {
       }
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true, signal });
 
     if (window.__lenis) {
       window.__lenis.on('scroll', onScroll);
     } else {
-      window.addEventListener('load', () => {
-        if (window.__lenis) window.__lenis.on('scroll', onScroll);
-      });
+      window.addEventListener(
+        'load',
+        () => {
+          if (!signal.aborted && window.__lenis) window.__lenis.on('scroll', onScroll);
+        },
+        { once: true, signal }
+      );
     }
 
     renderParallax();
@@ -98,7 +103,7 @@ export function initHeroLayerParallax({
   bufferPx = 50,
   viewportMultiplier,
 }: HeroLayerParallaxOptions): void {
-  onReady(() => {
+  onReady((signal) => {
     const heroSection = document.getElementById(sectionId);
     const parallaxLayer = document.getElementById(layerId);
     if (!heroSection || !parallaxLayer) return;
@@ -106,7 +111,7 @@ export function initHeroLayerParallax({
     let isTicking = false;
 
     function updateParallax() {
-      if (!heroSection || !parallaxLayer) return;
+      if (signal.aborted || !heroSection || !parallaxLayer) return;
       const scrollY = window.scrollY;
       const limit = viewportMultiplier
         ? window.innerHeight * viewportMultiplier
@@ -128,7 +133,44 @@ export function initHeroLayerParallax({
       }
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true, signal });
+    updateParallax();
+  });
+}
+
+/** Dynamically inspects `[data-outlet-page]` so OutletDiningPage swaps cleanly across outlets. */
+export function initOutletHeroParallax(): void {
+  onReady((signal) => {
+    const mainEl = document.querySelector<HTMLElement>('[data-outlet-page]');
+    const sectionId = mainEl?.dataset.heroSection;
+    const layerId = mainEl?.dataset.heroLayer;
+    if (!sectionId || !layerId) return;
+
+    const heroSection = document.getElementById(sectionId);
+    const parallaxLayer = document.getElementById(layerId);
+    if (!heroSection || !parallaxLayer) return;
+
+    let isTicking = false;
+
+    function updateParallax() {
+      if (signal.aborted || !parallaxLayer) return;
+      const scrollY = window.scrollY;
+      if (scrollY <= window.innerHeight * 1.5) {
+        parallaxLayer.style.transform = `translate3d(0, ${(scrollY * 0.35).toFixed(1)}px, 0)`;
+      }
+    }
+
+    function handleScroll() {
+      if (!isTicking) {
+        requestAnimationFrame(() => {
+          updateParallax();
+          isTicking = false;
+        });
+        isTicking = true;
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true, signal });
     updateParallax();
   });
 }

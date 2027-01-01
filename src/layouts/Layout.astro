@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import siteData from "../data/siteData.json";
 import {
@@ -91,6 +92,7 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
       fbq("track", "PageView");
     </script>
     <!-- End Meta Pixel Code -->
+    <ClientRouter fallback="animate" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
@@ -193,74 +195,267 @@ const allSchemas = [...baseSchemas, ...extraSchemas];
     <!-- Hairline Global Editorial Scroll Progress Indicator (GoUncharted Luxury Minimalist) -->
     <div
       id="global-scroll-progress"
+      transition:persist="scroll-progress"
+      transition:name="scroll-progress"
       class="fixed top-0 left-0 right-0 h-[2px] bg-[#d8c39e] z-[100] origin-left scale-x-0 will-change-transform pointer-events-none transition-transform duration-75 shadow-[0_0_10px_rgba(216,195,158,0.5)]"
+    ></div>
+
+    <!-- Persisted GPU WAAPI Counter-Scale FLIP Stage (sits under navbar z-60, above page) -->
+    <div
+      id="vt-flip-stage"
+      transition:persist="vt-flip-stage"
+      aria-hidden="true"
+      class="fixed inset-0 z-[55] pointer-events-none overflow-hidden hidden"
     ></div>
 
     <slot />
     {/* Floating WhatsApp de-activated per user request */}
 
-    <!-- Lenis Ultra-Smooth Scroll Engine -->
+    <!-- Lenis Ultra-Smooth Scroll Engine & View Transitions Lifecycle Sync -->
     <script>
       import Lenis from "lenis";
       import "lenis/dist/lenis.css";
+      import {
+        prepareSharedFlip,
+        abortSharedFlip,
+        beforeSwapSharedFlip,
+        afterSwapSharedFlip,
+      } from "../scripts/sharedElementFlip";
 
-      // Konfigurasi "Butter Smooth" (Responsive yet floaty luxury glide ala Awwwards)
-      const lenis = new Lenis({
-        lerp: 0.075,
-        wheelMultiplier: 0.9,
-        touchMultiplier: 1.0,
-        infinite: false,
-      });
+      let activeLenis: Lenis | null = null;
+      let lenisRafId: number | null = null;
+      let pageController: AbortController | null = null;
+      let lenisInitializedForCycle = false;
+      let initialNavigationDone = false;
+      let lenisCycleId = 0;
 
-      // Simpan ke window agar sinkron frame-by-frame dengan animasi parallax
-      // @ts-ignore
-      window.__lenis = lenis;
-
-      const progressBar = document.getElementById("global-scroll-progress");
-
-      // Sinkronkan hairline progress bar dengan Lenis scroll
-      lenis.on("scroll", (e: any) => {
-        if (progressBar && typeof e.progress === "number") {
-          progressBar.style.transform = `scaleX(${e.progress})`;
+      function destroyLenisAndListeners() {
+        lenisCycleId += 1;
+        lenisInitializedForCycle = false;
+        pageController?.abort();
+        pageController = null;
+        if (lenisRafId !== null) {
+          cancelAnimationFrame(lenisRafId);
+          lenisRafId = null;
         }
-      });
-
-      function raf(time: number) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
+        if (activeLenis) {
+          activeLenis.destroy();
+          activeLenis = null;
+          // @ts-ignore
+          window.__lenis = undefined;
+        }
       }
-      requestAnimationFrame(raf);
 
-      // Fallback scroll tracker jika lenis mati/paused
-      window.addEventListener(
-        "scroll",
-        () => {
+      function scheduleInitPageLenis() {
+        const currentCycle = lenisCycleId;
+        const vtFinished = window.__activeViewTransitionFinished;
+        if (vtFinished && typeof vtFinished.finally === "function") {
+          vtFinished.finally(() => {
+            if (lenisCycleId === currentCycle) {
+              initPageLenis();
+            }
+          });
+          return;
+        }
+        initPageLenis();
+      }
+
+      function initPageLenis() {
+        if (lenisInitializedForCycle) return;
+        lenisInitializedForCycle = true;
+
+        pageController?.abort();
+        pageController = new AbortController();
+        const { signal } = pageController;
+
+        const lenis = new Lenis({
+          lerp: 0.075,
+          wheelMultiplier: 0.9,
+          touchMultiplier: 1.0,
+          infinite: false,
+        });
+
+        activeLenis = lenis;
+        // @ts-ignore
+        window.__lenis = lenis;
+
+        const progressBar = document.getElementById("global-scroll-progress");
+
+        const updateProgressFromWindow = () => {
           if (!progressBar) return;
           const maxScroll =
             document.documentElement.scrollHeight - window.innerHeight;
-          if (maxScroll > 0) {
-            const progress = Math.min(
-              1,
-              Math.max(0, window.scrollY / maxScroll),
-            );
-            progressBar.style.transform = `scaleX(${progress})`;
-          }
-        },
-        { passive: true },
-      );
+          const progress =
+            maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+          progressBar.style.transform = `scaleX(${progress})`;
+        };
 
-      // Handle klik tombol anchor (#akomodasi, dll) agar meluncur sangat mulus
-      document
-        .querySelectorAll<HTMLAnchorElement>('a[href^="#"]')
-        .forEach((anchor) => {
-          anchor.addEventListener("click", (e) => {
-            const href = anchor.getAttribute("href");
-            if (href && href !== "#") {
-              e.preventDefault();
-              lenis.scrollTo(href, { offset: -20, duration: 1.8 });
+        lenis.on("scroll", (e: any) => {
+          if (progressBar && typeof e.progress === "number") {
+            progressBar.style.transform = `scaleX(${e.progress})`;
+          }
+        });
+
+        const raf = (time: number) => {
+          if (signal.aborted) return;
+          lenis.raf(time);
+          lenisRafId = requestAnimationFrame(raf);
+        };
+        lenisRafId = requestAnimationFrame(raf);
+
+        window.addEventListener("scroll", updateProgressFromWindow, {
+          passive: true,
+          signal,
+        });
+        updateProgressFromWindow();
+
+        // Handle klik tombol anchor (#akomodasi, dll) agar meluncur sangat mulus
+        document
+          .querySelectorAll<HTMLAnchorElement>('a[href^="#"]')
+          .forEach((anchor) => {
+            anchor.addEventListener(
+              "click",
+              (e) => {
+                const href = anchor.getAttribute("href");
+                if (href && href !== "#") {
+                  e.preventDefault();
+                  lenis.scrollTo(href, { offset: -20, duration: 1.8 });
+                }
+              },
+              { signal },
+            );
+          });
+
+        // Track virtual PageView for Meta Pixel & GTM on soft navigations only
+        if (initialNavigationDone) {
+          const w = window as any;
+          if (typeof w.fbq === "function") {
+            w.fbq("track", "PageView");
+          }
+          if (Array.isArray(w.dataLayer)) {
+            w.dataLayer.push({
+              event: "virtual_pageview",
+              page_path: window.location.pathname + window.location.search,
+              page_title: document.title,
+            });
+          }
+        } else {
+          initialNavigationDone = true;
+        }
+      }
+
+      function isDetailPath(pathname: string): boolean {
+        const clean = pathname.replace(/\/+$/, "") || "/";
+        return (
+          (clean.startsWith("/akomodasi/") && clean !== "/akomodasi") ||
+          (clean.startsWith("/wahana/") && clean !== "/wahana") ||
+          (clean.startsWith("/event/") && clean !== "/event")
+        );
+      }
+
+      let pendingVtMode: "detail" | "slide" = "slide";
+      let navProgressTimer: number | null = null;
+
+      function clearNavProgressTimer() {
+        if (navProgressTimer !== null) {
+          window.clearTimeout(navProgressTimer);
+          navProgressTimer = null;
+        }
+      }
+
+      document.addEventListener("astro:before-preparation", (ev: any) => {
+        const fromPath = ev.from?.pathname || window.location.pathname;
+        const toPath = ev.to?.pathname || "";
+        prepareSharedFlip(fromPath, toPath);
+        pendingVtMode = isDetailPath(fromPath) !== isDetailPath(toPath) ? "detail" : "slide";
+        document.documentElement.dataset.vtMode = pendingVtMode;
+
+        clearNavProgressTimer();
+        const progressBar = document.getElementById("global-scroll-progress");
+        if (progressBar) {
+          navProgressTimer = window.setTimeout(() => {
+            progressBar.style.transform = "scaleX(0.38)";
+          }, 65);
+        }
+
+        const disabledOldEls: HTMLElement[] = [];
+
+        document.querySelectorAll<HTMLElement>("[data-vt-hero-copy]").forEach((el) => {
+          el.style.setProperty("view-transition-name", "none", "important");
+          disabledOldEls.push(el);
+        });
+
+        ev.signal?.addEventListener(
+          "abort",
+          () => {
+            clearNavProgressTimer();
+            abortSharedFlip();
+            disabledOldEls.forEach((el) => el.style.removeProperty("view-transition-name"));
+            delete document.documentElement.dataset.vtMode;
+          },
+          { once: true },
+        );
+      });
+
+      document.addEventListener("astro:before-swap", (ev: any) => {
+        clearNavProgressTimer();
+        const modeUsed = pendingVtMode;
+        const flipFinished = beforeSwapSharedFlip(ev);
+        const newDoc = ev?.newDocument as Document | undefined;
+        if (newDoc) {
+          newDoc.documentElement.dataset.vtMode = modeUsed;
+        }
+
+        if (flipFinished) {
+          window.__activeViewTransitionFinished = flipFinished;
+          flipFinished.finally(() => {
+            if (window.__activeViewTransitionFinished === flipFinished) {
+              window.__activeViewTransitionFinished = null;
+            }
+            if (document.documentElement.dataset.vtMode === modeUsed) {
+              delete document.documentElement.dataset.vtMode;
             }
           });
-        });
+        } else {
+          const finishPromise = ev?.viewTransition?.finished as Promise<void> | undefined;
+          if (finishPromise && typeof finishPromise.finally === "function") {
+            window.__activeViewTransitionFinished = finishPromise;
+            finishPromise.finally(() => {
+              if (window.__activeViewTransitionFinished === finishPromise) {
+                window.__activeViewTransitionFinished = null;
+              }
+              if (document.documentElement.dataset.vtMode === modeUsed) {
+                delete document.documentElement.dataset.vtMode;
+              }
+            });
+          } else {
+            window.__activeViewTransitionFinished = null;
+            window.setTimeout(() => {
+              if (document.documentElement.dataset.vtMode === modeUsed) {
+                delete document.documentElement.dataset.vtMode;
+              }
+            }, 420);
+          }
+        }
+
+        destroyLenisAndListeners();
+        document.body.style.overflow = "";
+        const progressBar = document.getElementById("global-scroll-progress");
+        if (progressBar) {
+          progressBar.style.transform = "scaleX(0)";
+        }
+      });
+
+      document.addEventListener("astro:after-swap", () => {
+        afterSwapSharedFlip();
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", scheduleInitPageLenis, { once: true });
+      } else {
+        scheduleInitPageLenis();
+      }
+      document.addEventListener("astro:page-load", scheduleInitPageLenis);
     </script>
   </body>
 </html>

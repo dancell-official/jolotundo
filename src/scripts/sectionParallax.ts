@@ -2,7 +2,7 @@ import { onReady } from './domReady';
 
 /** Footer background translate3d parallax + mobile back-to-top Lenis button. */
 export function initFooterParallax(): void {
-  onReady(() => {
+  onReady((signal) => {
     const footer = document.getElementById('kontak');
     const bgImage = document.getElementById('cta-parallax-image');
     const backToTopBtn = document.getElementById('footer-back-to-top');
@@ -12,7 +12,7 @@ export function initFooterParallax(): void {
     let isIntersecting = false;
 
     function updateParallax() {
-      if (!footer || !bgImage) return;
+      if (signal.aborted || !footer || !bgImage) return;
       const rect = footer.getBoundingClientRect();
       const windowHeight = window.innerHeight;
 
@@ -49,7 +49,7 @@ export function initFooterParallax(): void {
     );
 
     observer.observe(footer);
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true, signal });
 
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     window.addEventListener(
@@ -58,7 +58,16 @@ export function initFooterParallax(): void {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(updateParallax, 150);
       },
-      { passive: true }
+      { passive: true, signal }
+    );
+
+    signal.addEventListener(
+      'abort',
+      () => {
+        observer.disconnect();
+        clearTimeout(resizeTimer);
+      },
+      { once: true }
     );
 
     backToTopBtn?.addEventListener('click', () => {
@@ -74,7 +83,7 @@ export function initFooterParallax(): void {
 
 /** Counter-movement translate3d parallax for `#rental-gear` section image layer. */
 export function initRentalGearParallax(): void {
-  onReady(() => {
+  onReady((signal) => {
     const section = document.getElementById('rental-gear');
     const parallaxLayer = document.getElementById('rental-gear-parallax');
     if (!section || !parallaxLayer) return;
@@ -83,7 +92,7 @@ export function initRentalGearParallax(): void {
     let isIntersecting = false;
 
     function updateParallax() {
-      if (!section || !parallaxLayer) return;
+      if (signal.aborted || !section || !parallaxLayer) return;
       const rect = section.getBoundingClientRect();
       const windowHeight = window.innerHeight;
 
@@ -123,7 +132,7 @@ export function initRentalGearParallax(): void {
     );
 
     observer.observe(section);
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true, signal });
 
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
     window.addEventListener(
@@ -132,7 +141,16 @@ export function initRentalGearParallax(): void {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(updateParallax, 100);
       },
-      { passive: true }
+      { passive: true, signal }
+    );
+
+    signal.addEventListener(
+      'abort',
+      () => {
+        observer.disconnect();
+        clearTimeout(resizeTimer);
+      },
+      { once: true }
     );
 
     updateParallax();
@@ -141,13 +159,14 @@ export function initRentalGearParallax(): void {
 
 /** Smooth sub-pixel vertical image parallax across `.sector-image-card` elements. */
 export function initSectorCardParallax(): void {
-  onReady(() => {
+  onReady((signal) => {
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.sector-image-card'));
     if (!cards.length) return;
 
     const getTravelDistance = () => (window.innerWidth < 1024 ? 48 : 88);
 
     const updateAll = () => {
+      if (signal.aborted) return;
       const windowHeight = window.innerHeight;
       const maxDist = getTravelDistance();
 
@@ -177,8 +196,8 @@ export function initSectorCardParallax(): void {
       }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true, signal });
+    window.addEventListener('resize', onScroll, { passive: true, signal });
 
     if (window.__lenis) {
       window.__lenis.on('scroll', onScroll);

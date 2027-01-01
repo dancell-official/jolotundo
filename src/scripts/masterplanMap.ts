@@ -2,7 +2,7 @@ import { onReady } from './domReady';
 
 /** Interactive 2D masterplan viewport (pan, zoom, pinch, filter, search, and zone callout). */
 export function initMasterplan2DMap(): void {
-  onReady(() => {
+  onReady((signal) => {
     const viewport = document.getElementById('map-pan-zoom-viewport');
     const svgMap = document.getElementById('interactive-svg-map');
     const highlightGroup = document.getElementById('map-highlight-group');
@@ -206,9 +206,13 @@ export function initMasterplan2DMap(): void {
       }
     });
 
-    window.addEventListener('blur', () => {
-      if (window.__lenis) window.__lenis.start();
-    });
+    window.addEventListener(
+      'blur',
+      () => {
+        if (window.__lenis) window.__lenis.start();
+      },
+      { signal }
+    );
 
     mapViewport.addEventListener(
       'wheel',
@@ -248,37 +252,45 @@ export function initMasterplan2DMap(): void {
       startVy = vy;
     });
 
-    window.addEventListener('mousemove', (e) => {
-      if (!isMouseDragging) return;
-      const dx = e.clientX - startClientX;
-      const dy = e.clientY - startClientY;
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-        dragMoved = true;
-      }
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        if (!isMouseDragging) return;
+        const dx = e.clientX - startClientX;
+        const dy = e.clientY - startClientY;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
+          dragMoved = true;
+        }
 
-      const rect = mapViewport.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
+        const rect = mapViewport.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
 
-      if (zoom <= 1.01 && dragMoved) {
-        calculateBaseBounds();
-        zoom = 1.35;
-        vw = baseVw / zoom;
-        vh = baseVh / zoom;
-        startVx = (MAP_W - vw) / 2;
-        startVy = (MAP_H - vh) / 2;
-      }
+        if (zoom <= 1.01 && dragMoved) {
+          calculateBaseBounds();
+          zoom = 1.35;
+          vw = baseVw / zoom;
+          vh = baseVh / zoom;
+          startVx = (MAP_W - vw) / 2;
+          startVy = (MAP_H - vh) / 2;
+        }
 
-      const svgDx = (dx / rect.width) * vw;
-      const svgDy = (dy / rect.height) * vh;
+        const svgDx = (dx / rect.width) * vw;
+        const svgDy = (dy / rect.height) * vh;
 
-      vx = startVx - svgDx;
-      vy = startVy - svgDy;
-      applyViewBox();
-    });
+        vx = startVx - svgDx;
+        vy = startVy - svgDy;
+        applyViewBox();
+      },
+      { signal }
+    );
 
-    window.addEventListener('mouseup', () => {
-      isMouseDragging = false;
-    });
+    window.addEventListener(
+      'mouseup',
+      () => {
+        isMouseDragging = false;
+      },
+      { signal }
+    );
 
     const gestureOverlay = document.getElementById('mobile-gesture-overlay');
     let overlayTimeout: ReturnType<typeof setTimeout> | null = null;
@@ -562,7 +574,16 @@ export function initMasterplan2DMap(): void {
       applyViewBox();
     }
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { signal });
+
+    signal.addEventListener(
+      'abort',
+      () => {
+        if (overlayTimeout) clearTimeout(overlayTimeout);
+        if (window.__lenis) window.__lenis.start();
+      },
+      { once: true }
+    );
 
     calculateBaseBounds();
     applyViewBox();

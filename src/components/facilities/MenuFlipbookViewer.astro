@@ -335,9 +335,7 @@ const totalPagesPadded = String(totalPages).padStart(2, '0');
 </div>
 
 <script>
-  import { initHeyzineMenuBook } from '../../scripts/flipbookViewer';
+  import { initAllFlipbookViewers } from '../../scripts/flipbookViewer';
 
-  document.querySelectorAll<HTMLElement>('[data-flipbook-viewer]').forEach((el) => {
-    if (el.id) initHeyzineMenuBook(el.id);
-  });
+  initAllFlipbookViewers();
 </script>

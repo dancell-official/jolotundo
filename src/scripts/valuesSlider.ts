@@ -14,7 +14,9 @@ export interface ValueSlide {
 
 /** Mission ruler intersection animation & auto-advancing values parallax slider. */
 export function initVisiMisiInteractions(): void {
-  onReady(() => {
+  onReady((signal) => {
+    const cleanups: (() => void)[] = [];
+
     const wrapper = document.getElementById('mission-timeline-wrapper');
     if (wrapper) {
       const missionObserver = new IntersectionObserver(
@@ -31,15 +33,20 @@ export function initVisiMisiInteractions(): void {
         }
       );
       missionObserver.observe(wrapper);
+      cleanups.push(() => missionObserver.disconnect());
     }
 
     const section = document.getElementById('our-values-parallax-slider');
-    if (!section) return;
+    if (!section) {
+      signal.addEventListener('abort', () => cleanups.forEach((fn) => fn()), { once: true });
+      return;
+    }
 
     let valuesSlides: ValueSlide[] = [];
     try {
       valuesSlides = JSON.parse(section.dataset.slides || '[]');
     } catch {
+      signal.addEventListener('abort', () => cleanups.forEach((fn) => fn()), { once: true });
       return;
     }
 
@@ -56,16 +63,21 @@ export function initVisiMisiInteractions(): void {
     const spec1El = document.getElementById('values-spec-1');
     const spec2El = document.getElementById('values-spec-2');
 
-    if (!slideImages.length || !valuesSlides.length) return;
+    if (!slideImages.length || !valuesSlides.length) {
+      signal.addEventListener('abort', () => cleanups.forEach((fn) => fn()), { once: true });
+      return;
+    }
 
     let currentIndex = 0;
     const totalSlides = valuesSlides.length;
     const SLIDE_DURATION = 6000;
     let slideStartTime = performance.now();
     let isIntersecting = false;
+    let rafId: number | null = null;
+    let textFadeTimer: ReturnType<typeof setTimeout> | undefined;
 
     function updateValuesParallax() {
-      if (!parallaxLayer || !section) return;
+      if (signal.aborted || !parallaxLayer || !section) return;
       const rect = section.getBoundingClientRect();
       const windowHeight = window.innerHeight;
 
@@ -81,6 +93,7 @@ export function initVisiMisiInteractions(): void {
     }
 
     function setSlide(newIndex: number) {
+      if (signal.aborted) return;
       currentIndex = (newIndex + totalSlides) % totalSlides;
       slideStartTime = performance.now();
 
@@ -98,7 +111,9 @@ export function initVisiMisiInteractions(): void {
       if (titleEl && descEl) {
         titleEl.style.opacity = '0';
         descEl.style.opacity = '0';
-        setTimeout(() => {
+        clearTimeout(textFadeTimer);
+        textFadeTimer = setTimeout(() => {
+          if (signal.aborted) return;
           titleEl.textContent = activeData.title;
           descEl.textContent = activeData.desc;
           titleEl.style.opacity = '1';
@@ -129,6 +144,10 @@ export function initVisiMisiInteractions(): void {
     }
 
     function loop(currentTime: number) {
+      if (signal.aborted) {
+        rafId = null;
+        return;
+      }
       if (isIntersecting) {
         const elapsed = currentTime - slideStartTime;
         const progress = Math.max(0, Math.min(1, elapsed / SLIDE_DURATION));
@@ -143,7 +162,7 @@ export function initVisiMisiInteractions(): void {
         }
       }
 
-      requestAnimationFrame(loop);
+      rafId = requestAnimationFrame(loop);
     }
 
     pgBtns.forEach((btn) => {
@@ -177,10 +196,21 @@ export function initVisiMisiInteractions(): void {
           requestAnimationFrame(updateValuesParallax);
         }
       },
-      { passive: true }
+      { passive: true, signal }
+    );
+
+    signal.addEventListener(
+      'abort',
+      () => {
+        cleanups.forEach((fn) => fn());
+        observer.disconnect();
+        clearTimeout(textFadeTimer);
+        if (rafId !== null) cancelAnimationFrame(rafId);
+      },
+      { once: true }
     );
 
     setSlide(0);
-    requestAnimationFrame(loop);
+    rafId = requestAnimationFrame(loop);
   });
 }

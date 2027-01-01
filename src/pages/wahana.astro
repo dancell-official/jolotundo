@@ -67,7 +67,7 @@ const activities = [
     capacity: "Umum & Deluxe Camp",
     tagline: "Relaksasi Alami di Tengah Teduhnya Hutan Pinus. Lepaskan penat setelah beraktivitas dengan sesi relaksasi bernuansa alam di kawasan Jolotundo.",
     pills: ["Refleksi Kaki & Tangan", "Mulai Rp 60.000", "Body Massage Tradisional", "Lulur Herbal"],
-    image: "/images/activities/forest-spa.avif",
+    image: "/images/activities/spa/spa11.avif",
     gridClass: "grid-col-7 camp-card-hero"
   },
   {
@@ -159,7 +159,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
       <div class="relative z-10 w-full"></div>
 
       <!-- Center Display Typography (Pure River Breeze Clean Brutalist-Luxury) -->
-      <div class="relative z-10 flex flex-col items-center justify-center text-center max-w-4xl mx-auto my-auto w-full py-4">
+      <div data-vt-hero-copy transition:name="hero-copy" class="relative z-10 flex flex-col items-center justify-center text-center max-w-4xl mx-auto my-auto w-full py-4">
         
         <!-- Subtle Monospaced Eyebrow Kicker -->
         <span class="text-xs sm:text-sm md:text-base font-mono-tag tracking-[0.2em] sm:tracking-[0.28em] text-[#d8c39e] uppercase mb-3 sm:mb-5 block">
@@ -257,27 +257,33 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
     <!-- ========================================================================= -->
     <section class="catalog-section px-6 sm:px-10 lg:px-14 xl:px-20 max-w-[1680px] mx-auto mb-24 sm:mb-32">
       <div id="activity-catalog-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-        {activities.map((act) => (
+        {activities.map((act, idx) => (
           <article 
             data-category={act.category}
+            data-card-href={`/wahana/${act.id}/`}
             class={`camp-card group relative overflow-hidden bg-[#141110] border border-[#141110]/20 select-none cursor-pointer w-full ${act.gridClass}`}
-            tabindex="0"
-            role="button"
-            aria-label={`Lihat detail ${act.name}`}
-            onclick={`window.location.href = '/wahana/${act.id}/';`}
           >
-            
-            <!-- Background Image with Butter-Smooth Scale on Hover/Active -->
-            <img 
-              src={act.image} 
-              alt={act.name + " - Jolotundo Glamping & Edupark"}
-              class="camp-img absolute inset-0 w-full h-full object-cover object-center transform scale-100 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              loading="lazy"
-              decoding="async"
-            />
+            <a
+              href={`/wahana/${act.id}/`}
+              aria-label={`Lihat detail ${act.name}`}
+              class="absolute inset-0 z-[5] cursor-pointer"
+            ></a>
+            <div
+              class="absolute inset-0 overflow-hidden pointer-events-none z-0"
+              data-vt-media={`media-wahana-${act.id}`}
+            >
+              <!-- Background Image with Butter-Smooth Scale on Hover/Active -->
+              <img 
+                src={act.image} 
+                alt={act.name + " - Jolotundo Glamping & Edupark"}
+                class="camp-img absolute inset-0 w-full h-full object-cover object-center transform scale-100 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                loading={idx < 2 ? "eager" : "lazy"}
+                decoding="async"
+              />
 
-            <!-- Clean Atmospheric Gradient Layer -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/35 opacity-90 group-hover:opacity-95 transition-opacity duration-500 pointer-events-none"></div>
+              <!-- Clean Atmospheric Gradient Layer -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/35 opacity-90 group-hover:opacity-95 transition-opacity duration-500 pointer-events-none"></div>
+            </div>
 
             <!-- Top Clean Typographic Meta Row -->
             <div class="absolute top-5 left-5 right-5 sm:top-7 sm:left-8 sm:right-8 flex items-center justify-between gap-4 pointer-events-none z-10">
@@ -305,7 +311,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
               <!-- Collapsible Reveal Drawer (Hidden on Idle -> Clean Reveal on Hover/Active) -->
               <div class="camp-drawer">
                 <div class="camp-drawer-inner">
-                  <div class="camp-drawer-content pt-3 flex flex-col gap-3 pointer-events-auto">
+                  <div class="camp-drawer-content relative z-20 pt-3 flex flex-col gap-3 pointer-events-auto">
                     
                     <!-- Concise 2-Line Tagline -->
                     <p class="text-xs sm:text-sm text-white/80 font-light leading-relaxed max-w-lg line-clamp-2">
@@ -360,6 +366,5 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
   });
   initCatalogGrid({
     gridId: 'activity-catalog-grid',
-    onlyToggleBelowDesktop: true,
   });
 </script>

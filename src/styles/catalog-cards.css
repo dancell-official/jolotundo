@@ -59,7 +59,6 @@
   min-height: 480px;
   height: 480px;
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-              filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
               opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 0.65s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.65s cubic-bezier(0.16, 1, 0.3, 1);
@@ -97,13 +96,12 @@
   object-position: center;
 }
 
-/* Desktop spotlight: dim/blur non-hovered sibling cards */
+/* Desktop spotlight: dim non-hovered sibling cards without heavy blur filters */
 @media (hover: hover) and (pointer: fine) {
   #accommodation-catalog-grid:has(.camp-card:hover) .camp-card:not(:hover),
   #activity-catalog-grid:has(.camp-card:hover) .camp-card:not(:hover) {
-    filter: blur(3px) brightness(0.75);
-    opacity: 0.42;
-    transform: scale3d(0.985, 0.985, 1);
+    opacity: 0.45;
+    transform: scale3d(0.988, 0.988, 1);
   }
 
   .camp-card:hover {
@@ -111,7 +109,6 @@
     z-index: 20;
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
     border-color: rgba(216, 195, 158, 0.6);
-    filter: blur(0) brightness(1);
     opacity: 1;
   }
 }

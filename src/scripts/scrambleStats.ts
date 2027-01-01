@@ -4,13 +4,15 @@ const SCRAMBLE_CHARS = '0123456789#%*+=-';
 
 /** Decryption-style number scramble on enter and hover for manifesto stat cards. */
 export function initScrambleStats(): void {
-  onReady(() => {
+  onReady((signal) => {
     const statElements = document.querySelectorAll<HTMLElement>('.scramble-stat');
     if (statElements.length === 0) return;
 
-    const timers = new WeakMap<HTMLElement, ReturnType<typeof setInterval>>();
+    const timers = new Set<ReturnType<typeof setInterval>>();
+    const elementTimers = new WeakMap<HTMLElement, ReturnType<typeof setInterval>>();
 
     function scramble(el: HTMLElement, duration = 750) {
+      if (signal.aborted) return;
       const target = el.dataset.scramble || el.textContent || '';
       if (!target) return;
 
@@ -19,12 +21,19 @@ export function initScrambleStats(): void {
       const totalFrames = Math.max(12, Math.round((duration / 1000) * fps));
       let frame = 0;
 
-      const activeTimer = timers.get(el);
+      const activeTimer = elementTimers.get(el);
       if (activeTimer) {
         clearInterval(activeTimer);
+        timers.delete(activeTimer);
       }
 
       const timer = setInterval(() => {
+        if (signal.aborted) {
+          clearInterval(timer);
+          timers.delete(timer);
+          return;
+        }
+
         frame++;
         const progress = frame / totalFrames;
 
@@ -41,12 +50,14 @@ export function initScrambleStats(): void {
 
         if (frame >= totalFrames) {
           clearInterval(timer);
-          timers.delete(el);
+          timers.delete(timer);
+          elementTimers.delete(el);
           el.textContent = target;
         }
       }, 1000 / fps);
 
-      timers.set(el, timer);
+      timers.add(timer);
+      elementTimers.set(el, timer);
     }
 
     const observer = new IntersectionObserver(
@@ -75,5 +86,15 @@ export function initScrambleStats(): void {
         });
       }
     });
+
+    signal.addEventListener(
+      'abort',
+      () => {
+        observer.disconnect();
+        timers.forEach((t) => clearInterval(t));
+        timers.clear();
+      },
+      { once: true }
+    );
   });
 }

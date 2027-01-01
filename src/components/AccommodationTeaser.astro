@@ -54,29 +54,36 @@ const staysConfig = [
 
     <!-- Asymmetrical Grid (Row 1: 7/5 | Row 2: 5/7) with Cinematic Focus Spotlight -->
     <div id="accommodation-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-      {staysConfig.map((item) => {
+      {staysConfig.map((item, idx) => {
         const stay = item.featuredStay;
         if (!stay) return null;
 
         return (
           <article 
+            data-card-href={`/akomodasi/${stay.id}/`}
             class={`camp-card group relative overflow-hidden bg-[#141110] border border-[#141110]/20 select-none cursor-pointer ${item.gridClass}`}
-            tabindex="0"
-            role="button"
-            aria-label={`Lihat detail ${stay.name}`}
           >
-            
-            <!-- Background Image with Butter-Smooth Scale on Hover/Active (Zero CSS filter overhead) -->
-            <img 
-              src={stay.editorialImage || stay.image} 
-              alt={stay.name + " - Jolotundo Glamping & Edupark"}
-              class="camp-img w-full h-full object-cover object-center transform scale-100 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              loading="lazy"
-              decoding="async"
-            />
+            <a
+              href={`/akomodasi/${stay.id}/`}
+              aria-label={`Lihat detail ${stay.name}`}
+              class="absolute inset-0 z-[5] cursor-pointer"
+            ></a>
+            <div
+              class="absolute inset-0 overflow-hidden pointer-events-none z-0"
+              data-vt-media={`media-camp-${stay.id}`}
+            >
+              <!-- Background Image with Butter-Smooth Scale on Hover/Active (Zero CSS filter overhead) -->
+              <img 
+                src={stay.editorialImage || stay.image} 
+                alt={stay.name + " - Jolotundo Glamping & Edupark"}
+                class="camp-img w-full h-full object-cover object-center transform scale-100 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                loading={idx < 2 ? "eager" : "lazy"}
+                decoding="async"
+              />
 
-            <!-- Clean Atmospheric Gradient Layer (Protects Top & Bottom Typography Without Cluttering Center) -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/35 opacity-90 group-hover:opacity-95 transition-opacity duration-500 pointer-events-none"></div>
+              <!-- Clean Atmospheric Gradient Layer (Protects Top & Bottom Typography Without Cluttering Center) -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/35 opacity-90 group-hover:opacity-95 transition-opacity duration-500 pointer-events-none"></div>
+            </div>
 
             <!-- Top Clean Typographic Meta Row -->
             <div class="absolute top-5 left-5 right-5 sm:top-7 sm:left-8 sm:right-8 flex items-center justify-between gap-4 pointer-events-none z-10">
@@ -104,7 +111,7 @@ const staysConfig = [
               <!-- Collapsible Reveal Drawer (Hidden on Idle -> Clean Reveal on Hover/Active) -->
               <div class="camp-drawer">
                 <div class="camp-drawer-inner">
-                  <div class="camp-drawer-content pt-3 flex flex-col gap-3 pointer-events-auto">
+                  <div class="camp-drawer-content relative z-20 pt-3 flex flex-col gap-3 pointer-events-auto">
                     
                     <!-- Concise 2-Line Description -->
                     <p class="text-xs sm:text-sm text-white/80 font-light leading-relaxed max-w-lg line-clamp-2">
@@ -169,19 +176,17 @@ const staysConfig = [
 
 <!-- Cinematic Spotlight Focus & Card Scale Interaction -->
 <style>
-  /* Desktop spotlight: when any card is hovered, other cards smoothly blur, dim, and scale down */
+  /* Desktop spotlight: when any card is hovered, dim and slightly scale down other cards */
   @media (hover: hover) and (pointer: fine) {
     #accommodation-grid:has(.camp-card:hover) .camp-card:not(:hover) {
-      filter: blur(4px) brightness(0.7);
-      opacity: 0.42;
-      transform: scale3d(0.985, 0.985, 1);
+      opacity: 0.45;
+      transform: scale3d(0.988, 0.988, 1);
     }
   }
 
   /* Card base transition physics */
   .camp-card {
     transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-                filter 0.65s cubic-bezier(0.16, 1, 0.3, 1),
                 opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
                 box-shadow 0.65s cubic-bezier(0.16, 1, 0.3, 1),
                 border-color 0.65s cubic-bezier(0.16, 1, 0.3, 1);
@@ -195,7 +200,6 @@ const staysConfig = [
       z-index: 25;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
       border-color: rgba(216, 195, 158, 0.5);
-      filter: blur(0) brightness(1);
       opacity: 1;
     }
   }

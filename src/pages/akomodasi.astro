@@ -199,26 +199,33 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
     <!-- ========================================================================= -->
     <section class="catalog-section px-6 sm:px-10 lg:px-14 xl:px-20 max-w-[1680px] mx-auto">
       <div id="accommodation-catalog-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-8">
-        {accommodations.map((stay) => (
+        {accommodations.map((stay, idx) => (
           <article 
             data-category={stay.category}
+            data-card-href={`/akomodasi/${stay.id}/`}
             class={`camp-card group relative overflow-hidden bg-[#141110] border border-[#141110]/20 select-none cursor-pointer w-full ${stay.gridClass}`}
-            tabindex="0"
-            role="button"
-            aria-label={`Lihat detail ${stay.name}`}
           >
-            
-            <!-- Background Image with Butter-Smooth Scale on Hover/Active (Always Adapts to Card via absolute inset-0) -->
-            <img 
-              src={stay.editorialImage || stay.image} 
-              alt={stay.name + " - Jolotundo Glamping & Edupark"}
-              class="camp-img absolute inset-0 w-full h-full object-cover object-center transform scale-100 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              loading="lazy"
-              decoding="async"
-            />
+            <a
+              href={`/akomodasi/${stay.id}/`}
+              aria-label={`Lihat detail ${stay.name}`}
+              class="absolute inset-0 z-[5] cursor-pointer"
+            ></a>
+            <div
+              class="absolute inset-0 overflow-hidden pointer-events-none z-0"
+              data-vt-media={`media-camp-${stay.id}`}
+            >
+              <!-- Background Image with Butter-Smooth Scale on Hover/Active (Always Adapts to Card via absolute inset-0) -->
+              <img 
+                src={stay.editorialImage || stay.image} 
+                alt={stay.name + " - Jolotundo Glamping & Edupark"}
+                class="camp-img absolute inset-0 w-full h-full object-cover object-center transform scale-100 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                loading={idx < 2 ? "eager" : "lazy"}
+                decoding="async"
+              />
 
-            <!-- Clean Atmospheric Gradient Layer (Protects Top & Bottom Typography Without Darkening Center Photo) -->
-            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/35 opacity-90 group-hover:opacity-95 transition-opacity duration-500 pointer-events-none"></div>
+              <!-- Clean Atmospheric Gradient Layer (Protects Top & Bottom Typography Without Darkening Center Photo) -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/35 opacity-90 group-hover:opacity-95 transition-opacity duration-500 pointer-events-none"></div>
+            </div>
 
             <!-- Top Clean Typographic Meta Row (No Heavy Boxes) -->
             <div class="absolute top-5 left-5 right-5 sm:top-7 sm:left-8 sm:right-8 flex items-center justify-between gap-4 pointer-events-none z-10">
@@ -246,7 +253,7 @@ const breadcrumbSchema = buildBreadcrumbSchema(siteBase, [
               <!-- Collapsible Reveal Drawer (Hidden on Idle -> Clean Reveal on Hover/Active) -->
               <div class="camp-drawer">
                 <div class="camp-drawer-inner">
-                  <div class="camp-drawer-content pt-3 flex flex-col gap-3 pointer-events-auto">
+                  <div class="camp-drawer-content relative z-20 pt-3 flex flex-col gap-3 pointer-events-auto">
                     
                     <!-- Concise 2-Line Description -->
                     <p class="text-xs sm:text-sm text-white/80 font-light leading-relaxed max-w-lg line-clamp-2">

@@ -1,9 +1,13 @@
-import { onReady } from './domReady';
-
-/** Expanding floating pill navbar, submenu accordion, outside-click & Lenis anchor routing. */
+/**
+ * Expanding floating pill navbar, submenu accordion, outside-click & Lenis anchor routing.
+ * Persists across View Transitions via `transition:persist="site-navbar"`.
+ */
 export function initNavbar(): void {
-  onReady(() => {
+  const setup = () => {
     const navContainer = document.getElementById('nav-pill-container');
+    if (!navContainer || navContainer.dataset.navBound === 'true') return;
+    navContainer.dataset.navBound = 'true';
+
     const navTopRow = document.getElementById('nav-top-row');
     const toggleBtn = document.getElementById('menu-toggle-btn');
     const labelText = document.getElementById('menu-label-text');
@@ -12,8 +16,7 @@ export function initNavbar(): void {
     const scrollContent = document.getElementById('nav-scroll-content');
     const navBackdrop = document.getElementById('nav-backdrop');
     const links = document.querySelectorAll<HTMLAnchorElement>('.menu-row-link');
-    const waFloating = document.getElementById('wa-floating-container');
-    const waCtaBtn = document.getElementById('nav-wa-cta-btn');
+    const ctaBtn = document.getElementById('nav-booking-cta-btn');
 
     const fasilitasToggleBtn = document.getElementById('nav-fasilitas-toggle-btn');
     const fasilitasDropdown = document.getElementById('nav-fasilitas-dropdown');
@@ -43,10 +46,15 @@ export function initNavbar(): void {
       setFasilitasDropdown(!isFasilitasOpen);
     });
 
-    function setMenuState(open: boolean) {
-      if (isMenuOpen === open) return;
+    function setMenuState(open: boolean, instant = false) {
+      if (isMenuOpen === open && !instant) return;
       isMenuOpen = open;
       toggleBtn?.setAttribute('aria-expanded', String(open));
+
+      if (instant) {
+        expandedBody?.classList.add('!duration-0');
+        navBackdrop?.classList.add('!duration-0');
+      }
 
       if (open) {
         openScrollY = window.scrollY;
@@ -64,12 +72,6 @@ export function initNavbar(): void {
           navBackdrop.classList.remove('opacity-0', 'pointer-events-none');
           navBackdrop.classList.add('opacity-100', 'pointer-events-auto');
         }
-
-        if (waFloating) {
-          waFloating.style.opacity = '0';
-          waFloating.style.visibility = 'hidden';
-          waFloating.style.pointerEvents = 'none';
-        }
       } else {
         expandedBody?.classList.remove('grid-rows-[1fr]', 'opacity-100');
         expandedBody?.classList.add('grid-rows-[0fr]', 'opacity-0');
@@ -85,13 +87,14 @@ export function initNavbar(): void {
           navBackdrop.classList.add('opacity-0', 'pointer-events-none');
         }
 
-        if (waFloating) {
-          waFloating.style.opacity = '';
-          waFloating.style.visibility = '';
-          waFloating.style.pointerEvents = '';
-        }
-
         setFasilitasDropdown(false);
+      }
+
+      if (instant) {
+        requestAnimationFrame(() => {
+          expandedBody?.classList.remove('!duration-0');
+          navBackdrop?.classList.remove('!duration-0');
+        });
       }
     }
 
@@ -123,8 +126,8 @@ export function initNavbar(): void {
       { passive: true }
     );
 
-    waCtaBtn?.addEventListener('click', () => {
-      setMenuState(false);
+    ctaBtn?.addEventListener('click', () => {
+      setMenuState(false, true);
     });
 
     function scrollToHashTarget(targetHash: string) {
@@ -144,8 +147,10 @@ export function initNavbar(): void {
     links.forEach((link) => {
       link.addEventListener('click', (e) => {
         const targetHref = link.getAttribute('href');
-        setMenuState(false);
-        if (!targetHref) return;
+        if (!targetHref) {
+          setMenuState(false);
+          return;
+        }
 
         const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
         const [linkPath, linkHash] = targetHref.split('#');
@@ -153,6 +158,7 @@ export function initNavbar(): void {
 
         if (linkHash && (normalizedLinkPath === currentPath || normalizedLinkPath === '')) {
           e.preventDefault();
+          setMenuState(false);
           scrollToHashTarget(`#${linkHash}`);
           return;
         }
@@ -162,14 +168,20 @@ export function initNavbar(): void {
         if (targetHref.startsWith('#') || targetHref.startsWith('/#')) {
           if (isHome) {
             e.preventDefault();
+            setMenuState(false);
             scrollToHashTarget(targetHref.replace('/', ''));
+            return;
           }
         } else if (isHome && targetHref === '/') {
           e.preventDefault();
+          setMenuState(false);
           const lenis = window.__lenis;
           if (lenis) lenis.scrollTo(0, { duration: 1.6 });
           else window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
         }
+
+        setMenuState(false, true);
       });
     });
 
@@ -185,5 +197,20 @@ export function initNavbar(): void {
         setMenuState(false);
       }
     });
-  });
+
+    // Ensure menu backdrop & drawer collapse cleanly before View Transition snapshots are captured
+    document.addEventListener('astro:before-preparation', () => {
+      if (isMenuOpen) setMenuState(false, true);
+    });
+    document.addEventListener('astro:before-swap', () => {
+      if (isMenuOpen) setMenuState(false, true);
+    });
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setup, { once: true });
+  } else {
+    setup();
+  }
+  document.addEventListener('astro:page-load', setup);
 }

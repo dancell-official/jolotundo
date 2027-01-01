@@ -18,7 +18,7 @@ export function initWordReveal({
   minOpacity = 0.18,
   rootMargin = '200px 0px',
 }: WordRevealOptions): void {
-  onReady(() => {
+  onReady((signal) => {
     const heading = document.getElementById(headingId);
     if (!heading) return;
 
@@ -31,7 +31,7 @@ export function initWordReveal({
     let isVisible = false;
 
     function updateWords() {
-      if (!heading) return;
+      if (signal.aborted || !heading) return;
       const rect = heading.getBoundingClientRect();
       const viewportHeight = window.innerHeight;
       const startTrigger = viewportHeight * startFactor;
@@ -69,7 +69,8 @@ export function initWordReveal({
     );
     observer.observe(heading);
 
-    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true, signal });
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
     updateWords();
   });
 }

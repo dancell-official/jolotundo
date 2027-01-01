@@ -87,22 +87,28 @@ const introPart2 = "dan merayakan kebebasan sejati di pelukan Gunung Wilis.".spl
       class="absolute inset-x-0 w-full h-[126%] -top-[13%] pointer-events-none will-change-transform z-0 overflow-hidden"
       style="transform: translate3d(0, 0px, 0);"
     >
-      {activities.map((act, idx) => (
-        <div 
-          class={`carousel-bg-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            idx === 0 ? "opacity-100 z-10" : "opacity-0 z-0"
-          }`}
-          data-bg-index={idx}
-        >
-          <img 
-            src={act.image} 
-            alt={act.name + " - Wana Wisata Jolotundo Glamping & Edupark"} 
-            class="w-full h-full object-cover object-center"
-            loading={idx === 0 ? "eager" : "lazy"}
-            decoding="async"
-          />
-        </div>
-      ))}
+      {activities.map((act, idx) => {
+        const detailSlug = act.id === 'horse-riding' ? 'wisata-berkuda' : act.id;
+        const vtKey = `media-wahana-${detailSlug}`;
+        return (
+          <div 
+            class={`carousel-bg-slide absolute inset-0 w-full h-full transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              idx === 0 ? "opacity-100 z-10" : "opacity-0 z-0"
+            }`}
+            data-bg-index={idx}
+            data-vt-slide-key={vtKey}
+            data-vt-media={idx === 0 ? vtKey : undefined}
+          >
+            <img 
+              src={act.image} 
+              alt={act.name + " - Wana Wisata Jolotundo Glamping & Edupark"} 
+              class="w-full h-full object-cover object-center"
+              loading={idx === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+          </div>
+        );
+      })}
       
       <!-- Atmospheric Ambient Dark Tint on Background Photos -->
       <div class="absolute inset-0 bg-black/40 pointer-events-none z-20"></div>
@@ -235,9 +241,7 @@ const introPart2 = "dan merayakan kebebasan sejati di pelukan Gunung Wilis.".spl
                 </div>
                 
                 <a
-                  href={`https://wa.me/${siteData.brand.whatsapp}?text=${encodeURIComponent(`Halo Admin Jolotundo, saya ingin reservasi & tahu detail aktivitas *${act.name}*.`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`/wahana/${act.id === 'horse-riding' ? 'wisata-berkuda' : act.id}/`}
                   class="shrink-0 px-4 py-2.5 bg-white hover:bg-[#d8c39e] text-[#141110] font-mono-tag text-xs font-bold uppercase tracking-wider transition-all duration-200 border border-white inline-flex items-center gap-1.5 shadow-lg active:scale-95"
                 >
                   <span>Detail</span>
@@ -293,19 +297,28 @@ const introPart2 = "dan merayakan kebebasan sejati di pelukan Gunung Wilis.".spl
               </div>
 
               <!-- Row 5: Action Link -->
-              <div class="px-5 py-2.5 flex items-center justify-between">
-                <span class="text-[10px] font-mono-tag text-[#d8c39e] uppercase tracking-wider font-semibold drop-shadow">
+              <div class="px-5 py-2.5 flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono-tag text-[#d8c39e] uppercase tracking-wider font-semibold drop-shadow truncate">
                   {act.name}
                 </span>
-                <a
-                  href={`https://wa.me/${siteData.brand.whatsapp}?text=${encodeURIComponent(`Halo Admin Jolotundo, saya ingin tahu informasi & reservasi untuk aktivitas *${act.name}*.`)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="px-3.5 py-1.5 bg-[#f4efe6] hover:bg-white text-black font-mono-tag text-[10.5px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-1 shadow-md active:scale-95"
-                >
-                  <span>Reservasi</span>
-                  <span>↗</span>
-                </a>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a
+                    href={`/wahana/${act.id === 'horse-riding' ? 'wisata-berkuda' : act.id}/`}
+                    class="px-3 py-1.5 bg-white/15 hover:bg-white text-white hover:text-black border border-white/30 font-mono-tag text-[10.5px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-1 shadow-md active:scale-95"
+                  >
+                    <span>Detail</span>
+                    <span>↗</span>
+                  </a>
+                  <a
+                    href={`https://wa.me/${siteData.brand.whatsapp}?text=${encodeURIComponent(`Halo Admin Jolotundo, saya ingin tahu informasi & reservasi untuk aktivitas *${act.name}*.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="px-3.5 py-1.5 bg-[#f4efe6] hover:bg-white text-black font-mono-tag text-[10.5px] font-bold uppercase tracking-wider transition-colors inline-flex items-center gap-1 shadow-md active:scale-95"
+                  >
+                    <span>Reservasi</span>
+                    <span>↗</span>
+                  </a>
+                </div>
               </div>
 
             </div>

@@ -1,3 +1,4 @@
+import { navigate } from 'astro:transitions/client';
 import { onReady } from './domReady';
 
 export interface CatalogGridOptions {
@@ -6,18 +7,19 @@ export interface CatalogGridOptions {
   closeOnOutsideClick?: boolean;
 }
 
-/** Category filter + mobile touch / intersection reveal controller for catalog grids. */
+/** Category filter + mobile touch / intersection reveal + View-Transition card navigation. */
 export function initCatalogGrid({
   gridId,
   onlyToggleBelowDesktop = false,
   closeOnOutsideClick = false,
 }: CatalogGridOptions): void {
-  onReady(() => {
+  onReady((signal) => {
     const grid = document.getElementById(gridId);
     if (!grid) return;
 
     const cards = Array.from(grid.querySelectorAll<HTMLElement>('.camp-card'));
     const filterBtns = Array.from(document.querySelectorAll<HTMLElement>('.category-filter-btn'));
+    const pendingHideTimers = new Set<ReturnType<typeof setTimeout>>();
 
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -41,11 +43,13 @@ export function initCatalogGrid({
           } else {
             card.style.opacity = '0';
             card.style.transform = 'scale(0.96)';
-            setTimeout(() => {
-              if (card.style.opacity === '0') {
+            const timer = setTimeout(() => {
+              pendingHideTimers.delete(timer);
+              if (!signal.aborted && card.style.opacity === '0') {
                 card.style.display = 'none';
               }
             }, 250);
+            pendingHideTimers.add(timer);
           }
         });
       });
@@ -74,20 +78,30 @@ export function initCatalogGrid({
       );
 
       cards.forEach((card) => observer.observe(card));
+      signal.addEventListener('abort', () => observer.disconnect(), { once: true });
     }
 
     cards.forEach((card) => {
-      card.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', (e) => e.stopPropagation());
-      });
+      const openCardDetail = () => {
+        const cardHref = card.getAttribute('data-card-href');
+        if (cardHref) {
+          void navigate(cardHref);
+          return true;
+        }
+        return false;
+      };
 
       card.addEventListener('click', (e) => {
-        if (onlyToggleBelowDesktop && window.innerWidth >= 1024) {
+        const target = e.target as HTMLElement | null;
+        if (target && target.closest && (target.closest('a') || target.closest('button'))) {
           return;
         }
 
-        const target = e.target as HTMLElement | null;
-        if (target && target.closest && (target.closest('a') || target.closest('button'))) {
+        if (openCardDetail()) {
+          return;
+        }
+
+        if (onlyToggleBelowDesktop && window.innerWidth >= 1024) {
           return;
         }
 
@@ -97,15 +111,39 @@ export function initCatalogGrid({
           card.classList.add('is-active');
         }
       });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.target !== card) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          const cardHref = card.getAttribute('data-card-href');
+          if (cardHref) {
+            e.preventDefault();
+            void navigate(cardHref);
+          }
+        }
+      });
     });
 
     if (closeOnOutsideClick) {
-      document.addEventListener('click', (e) => {
-        const target = e.target as HTMLElement | null;
-        if (target && target.closest && !target.closest(`#${gridId}`)) {
-          cards.forEach((c) => c.classList.remove('is-active'));
-        }
-      });
+      document.addEventListener(
+        'click',
+        (e) => {
+          const target = e.target as HTMLElement | null;
+          if (target && target.closest && !target.closest(`#${gridId}`)) {
+            cards.forEach((c) => c.classList.remove('is-active'));
+          }
+        },
+        { signal }
+      );
     }
+
+    signal.addEventListener(
+      'abort',
+      () => {
+        pendingHideTimers.forEach((t) => clearTimeout(t));
+        pendingHideTimers.clear();
+      },
+      { once: true }
+    );
   });
 }

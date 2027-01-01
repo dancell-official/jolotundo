@@ -2,7 +2,7 @@ import { onReady } from './domReady';
 
 /** Heyzine 3D interactive menu flipbook viewer, chapter jumps, mobile guard & fullscreen modal. */
 export function initHeyzineMenuBook(rootId = 'daftar-menu'): void {
-  onReady(() => {
+  onReady((signal) => {
     const root = document.getElementById(rootId);
     const heyzineFrame = document.getElementById('heyzine-menu-frame') as HTMLIFrameElement | null;
     if (!root || !heyzineFrame) return;
@@ -156,34 +156,46 @@ export function initHeyzineMenuBook(rootId = 'daftar-menu'): void {
       }
     });
 
-    window.addEventListener('keydown', (e) => {
-      if (
-        e.key === 'Escape' &&
-        fullscreenModal &&
-        !fullscreenModal.classList.contains('hidden')
-      ) {
-        closeFullscreenModal();
-      }
-    });
+    window.addEventListener(
+      'keydown',
+      (e) => {
+        if (
+          e.key === 'Escape' &&
+          fullscreenModal &&
+          !fullscreenModal.classList.contains('hidden')
+        ) {
+          closeFullscreenModal();
+        }
+      },
+      { signal }
+    );
 
-    document.addEventListener('fullscreenchange', () => {
-      if (
-        !document.fullscreenElement &&
-        fullscreenModal &&
-        !fullscreenModal.classList.contains('hidden')
-      ) {
-        closeFullscreenModal();
-      }
-    });
-    document.addEventListener('webkitfullscreenchange', () => {
-      if (
-        !document.webkitFullscreenElement &&
-        fullscreenModal &&
-        !fullscreenModal.classList.contains('hidden')
-      ) {
-        closeFullscreenModal();
-      }
-    });
+    document.addEventListener(
+      'fullscreenchange',
+      () => {
+        if (
+          !document.fullscreenElement &&
+          fullscreenModal &&
+          !fullscreenModal.classList.contains('hidden')
+        ) {
+          closeFullscreenModal();
+        }
+      },
+      { signal }
+    );
+    document.addEventListener(
+      'webkitfullscreenchange',
+      () => {
+        if (
+          !document.webkitFullscreenElement &&
+          fullscreenModal &&
+          !fullscreenModal.classList.contains('hidden')
+        ) {
+          closeFullscreenModal();
+        }
+      },
+      { signal }
+    );
 
     const mobileGuard = document.getElementById('mobile-scroll-guard');
     const mobileToggleTouchBtn = document.getElementById('mobile-toggle-touch-btn');
@@ -220,5 +232,22 @@ export function initHeyzineMenuBook(rootId = 'daftar-menu'): void {
     });
 
     fullscreenBtn?.addEventListener('click', openFullscreenModal);
+
+    signal.addEventListener(
+      'abort',
+      () => {
+        document.body.style.overflow = '';
+      },
+      { once: true }
+    );
+  });
+}
+
+/** Discovers `[data-flipbook-viewer]` elements cleanly across soft navigations. */
+export function initAllFlipbookViewers(): void {
+  onReady(() => {
+    document.querySelectorAll<HTMLElement>('[data-flipbook-viewer]').forEach((el) => {
+      if (el.id) initHeyzineMenuBook(el.id);
+    });
   });
 }

@@ -97,7 +97,7 @@ const {
               src={img.src}
               alt={img.caption}
               class="w-full h-full object-cover object-center transform scale-100 group-hover:scale-105 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              loading={i < 3 ? 'eager' : 'lazy'}
+              loading="lazy"
               decoding="async"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/20 pointer-events-none"></div>
@@ -204,15 +204,7 @@ const {
 </section>
 
 <script>
-  import { initHorizontalGallery } from '../../scripts/horizontalGallery';
+  import { initAllHorizontalGalleries } from '../../scripts/horizontalGallery';
 
-  document.querySelectorAll<HTMLElement>('[data-horizontal-gallery]').forEach((el) => {
-    const sectionId = el.id;
-    const trackId = el.dataset.trackId;
-    const progressBarId = el.dataset.progressId;
-    const windowId = el.dataset.windowId;
-    if (sectionId && trackId && progressBarId && windowId) {
-      initHorizontalGallery({ sectionId, trackId, progressBarId, windowId });
-    }
-  });
+  initAllHorizontalGalleries();
 </script>

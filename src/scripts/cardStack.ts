@@ -32,7 +32,7 @@ export function initCardStack({
   mobileClickOffsetPerIndex,
   mobileClickOffsetBase,
 }: CardStackOptions): void {
-  onReady(() => {
+  onReady((signal) => {
     if (containerId && !document.getElementById(containerId)) return;
     const section = sectionId ? document.getElementById(sectionId) : null;
     if (sectionId && !section) return;
@@ -71,6 +71,7 @@ export function initCardStack({
     }
 
     function onScrollStack() {
+      if (signal.aborted) return;
       wrappers.forEach((wrapper, idx) => {
         if (idx === wrappers.length - 1) return;
 
@@ -138,9 +139,10 @@ export function initCardStack({
         }
       );
       observer.observe(section);
+      signal.addEventListener('abort', () => observer.disconnect(), { once: true });
     }
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true, signal });
     onScrollStack();
   });
 }

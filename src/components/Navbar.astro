@@ -34,11 +34,12 @@ const menuRows = [
 <!-- Fullscreen Backdrop Overlay (Closes dropdown on outside tap / click / swipe on both desktop & mobile) -->
 <div 
   id="nav-backdrop"
+  transition:persist="nav-backdrop"
   class="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"
   aria-hidden="true"
 ></div>
 
-<header class="fixed top-3 sm:top-5 left-0 right-0 z-[60] flex justify-center px-3 sm:px-4 pointer-events-none">
+<header transition:persist="site-navbar" transition:name="site-navbar" class="fixed top-3 sm:top-5 left-0 right-0 z-[60] flex justify-center px-3 sm:px-4 pointer-events-none">
   <!-- 
     The GoUncharted Expanding Pill Capsule:
     - Collapsed: Sleek pill (height ~50px)
@@ -100,7 +101,7 @@ const menuRows = [
         <nav class="flex flex-col px-4 sm:px-6 pt-1 sm:pt-2 pb-2 sm:pb-3 divide-y divide-white/10">
           {menuRows.map((row) => (
             row.isDropdown ? (
-              <div class="flex flex-col py-1">
+              <div class="nav-stagger-row flex flex-col py-1">
                 <!-- Fasilitas & Resto Dropdown Trigger Button -->
                 <button
                   id="nav-fasilitas-toggle-btn"
@@ -155,7 +156,7 @@ const menuRows = [
             ) : (
               <a
                 href={row.href}
-                class="menu-row-link group flex items-center justify-between py-2.5 sm:py-3.5 hover:border-[#d8c39e]/40 transition-colors"
+                class="menu-row-link nav-stagger-row group flex items-center justify-between py-2.5 sm:py-3.5 hover:border-[#d8c39e]/40 transition-colors"
               >
                 <!-- Left: Big Editorial Title -->
                 <span class="text-[14.5px] sm:text-lg lg:text-xl font-medium tracking-tight text-white/90 group-hover:text-white group-hover:translate-x-1 transition-all duration-200 truncate pr-2 sm:pr-3">

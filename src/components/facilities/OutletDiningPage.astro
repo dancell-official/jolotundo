@@ -80,7 +80,7 @@ const venueSchema = buildDiningVenueSchema(siteBase, {
 
       <div class="h-20 sm:h-28 shrink-0"></div>
 
-      <div class="relative z-10 w-full max-w-[1680px] mx-auto px-5 sm:px-12 lg:px-16 flex flex-col items-center text-center my-auto py-4 sm:py-8">
+      <div data-vt-hero-copy transition:name="hero-copy" class="relative z-10 w-full max-w-[1680px] mx-auto px-5 sm:px-12 lg:px-16 flex flex-col items-center text-center my-auto py-4 sm:py-8">
         <span class="text-[10px] sm:text-xs font-mono-tag tracking-[0.2em] sm:tracking-[0.28em] text-[#d8c39e] uppercase mb-3 sm:mb-5 block drop-shadow">
           {outlet.hero.kicker}
         </span>
@@ -301,21 +301,10 @@ const venueSchema = buildDiningVenueSchema(siteBase, {
   <FooterCTA />
 
   <script>
-    import { initHeroLayerParallax } from '../../scripts/heroParallax';
+    import { initOutletHeroParallax } from '../../scripts/heroParallax';
     import { initWordReveal } from '../../scripts/wordReveal';
 
-    const mainEl = document.querySelector<HTMLElement>('[data-outlet-page]');
-    const heroSectionId = mainEl?.dataset.heroSection;
-    const heroLayerId = mainEl?.dataset.heroLayer;
-
-    if (heroSectionId && heroLayerId) {
-      initHeroLayerParallax({
-        sectionId: heroSectionId,
-        layerId: heroLayerId,
-        speed: 0.35,
-        viewportMultiplier: 1.5,
-      });
-    }
+    initOutletHeroParallax();
 
     initWordReveal({
       headingId: 'place-reveal-heading',
